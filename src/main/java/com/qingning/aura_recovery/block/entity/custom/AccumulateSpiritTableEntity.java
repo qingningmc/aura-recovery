@@ -24,6 +24,7 @@ import net.minecraft.storage.WriteView;
 import net.minecraft.text.Text;
 import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 import org.jspecify.annotations.Nullable;
 
@@ -63,6 +64,8 @@ public class AccumulateSpiritTableEntity extends BlockEntity implements Extended
 
     private static final int INPUT_SLOT = 0;
     private static final int OUTPUT_SLOT = 1;
+    private static final int[] INPUT_SLOTS = new int[]{INPUT_SLOT};
+    private static final int[] OUTPUT_SLOTS = new int[]{OUTPUT_SLOT};
 
     /** 存档时写入合成进度的键名。 */
     private static final String PROGRESS_KEY = "Progress";
@@ -77,6 +80,26 @@ public class AccumulateSpiritTableEntity extends BlockEntity implements Extended
     @Override
     public DefaultedList<ItemStack> getItems() {
         return this.inventory;
+    }
+
+    @Override
+    public int[] getAvailableSlots(Direction side) {
+        return side == Direction.DOWN ? OUTPUT_SLOTS : INPUT_SLOTS;
+    }
+
+    @Override
+    public boolean isValid(int slot, ItemStack stack) {
+        return slot == INPUT_SLOT && stack.isOf(ModItems.SPIRIT_STONE);
+    }
+
+    @Override
+    public boolean canInsert(int slot, ItemStack stack, @Nullable Direction side) {
+        return side != Direction.DOWN && slot == INPUT_SLOT && isValid(slot, stack);
+    }
+
+    @Override
+    public boolean canExtract(int slot, ItemStack stack, Direction side) {
+        return side == Direction.DOWN && slot == OUTPUT_SLOT;
     }
 
 

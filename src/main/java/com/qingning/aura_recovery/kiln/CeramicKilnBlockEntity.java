@@ -43,6 +43,10 @@ public class CeramicKilnBlockEntity extends BlockEntity implements NamedScreenHa
     public static final int FUEL_SLOT = 5;
     public static final int OUTPUT_START = 6;
     public static final int TOTAL_SLOTS = 10;
+
+    private static final int[] TOP_SLOTS = new int[]{0, 1, 2, 3};
+    private static final int[] SIDE_SLOTS = new int[]{FUEL_SLOT, GLAZE_SLOT};
+    private static final int[] BOTTOM_SLOTS = new int[]{6, 7, 8, 9};
     public static final int MAX_TEMP = 1300;
     public static final int AMBIENT_TEMP = 20;
 
@@ -107,6 +111,50 @@ public class CeramicKilnBlockEntity extends BlockEntity implements NamedScreenHa
     @Override
     public DefaultedList<ItemStack> getItems() {
         return this.inventory;
+    }
+
+    @Override
+    public int[] getAvailableSlots(Direction side) {
+        if (side == Direction.DOWN) {
+            return BOTTOM_SLOTS;
+        }
+        return side == Direction.UP ? TOP_SLOTS : SIDE_SLOTS;
+    }
+
+    @Override
+    public boolean isValid(int slot, ItemStack stack) {
+        if (slot >= 0 && slot < INPUT_COUNT) {
+            return KilnRecipes.isValidInput(stack);
+        }
+        if (slot == GLAZE_SLOT) {
+            return KilnRecipes.isValidGlaze(stack);
+        }
+        if (slot == FUEL_SLOT) {
+            return getFuelBurnTicks(stack) > 0;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean canInsert(int slot, ItemStack stack, @Nullable Direction side) {
+        if (side == Direction.DOWN) {
+            return false;
+        }
+        if (slot >= 0 && slot < INPUT_COUNT) {
+            return (side == null || side == Direction.UP) && KilnRecipes.isValidInput(stack);
+        }
+        if (slot == GLAZE_SLOT) {
+            return side != Direction.UP && KilnRecipes.isValidGlaze(stack);
+        }
+        if (slot == FUEL_SLOT) {
+            return side != Direction.UP && getFuelBurnTicks(stack) > 0;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean canExtract(int slot, ItemStack stack, Direction side) {
+        return side == Direction.DOWN && slot >= OUTPUT_START && slot < TOTAL_SLOTS;
     }
 
     @Override

@@ -1,4 +1,4 @@
-package com.qingning.aura_recovery.datagen;
+package com.qingning.aura_recovery.registry;
 
 import com.mojang.serialization.MapCodec;
 import com.qingning.aura_recovery.Aura_Recovery;

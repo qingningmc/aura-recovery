@@ -1,7 +1,7 @@
 package com.qingning.aura_recovery.cultivation;
 
 import com.qingning.aura_recovery.compendium.CompendiumData;
-import com.qingning.aura_recovery.datagen.AuraRecoveryAttributes;
+import com.qingning.aura_recovery.registry.AuraRecoveryAttributes;
 import com.qingning.aura_recovery.item.custom.SpiritStoneItem;
 import com.qingning.aura_recovery.particle.ModParticles;
 import com.qingning.aura_recovery.particle.SpiritAuraParticleEffect;
@@ -23,13 +23,13 @@ import net.minecraft.util.math.Box;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 打坐运功、周天小游戏结算与战斗功法主动神通的服务端核心。
@@ -37,10 +37,10 @@ import java.util.UUID;
 public final class MeditationManager {
 
     private static final int CYCLES_PER_STONE = 5;
-    private static final long MIN_PULSE_INTERVAL_TICKS = 14L;
+    private static final long MIN_PULSE_INTERVAL_TICKS = 18L;
 
-    private static final Map<UUID, Long> LAST_PULSE_TICK = new HashMap<>();
-    private static final Map<UUID, Long> SKILL_COOLDOWN_UNTIL = new HashMap<>();
+    private static final Map<UUID, Long> LAST_PULSE_TICK = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> SKILL_COOLDOWN_UNTIL = new ConcurrentHashMap<>();
 
     private MeditationManager() {
     }
@@ -48,6 +48,10 @@ public final class MeditationManager {
     public static void clear() {
         LAST_PULSE_TICK.clear();
         SKILL_COOLDOWN_UNTIL.clear();
+    }
+
+    public static void onPlayerDisconnect(UUID playerId) {
+        LAST_PULSE_TICK.remove(playerId);
     }
 
     /** 打开打坐运功界面。 */
@@ -71,6 +75,10 @@ public final class MeditationManager {
     /** 每服务端 tick 驱动所有正在打坐的玩家（专属功法粒子 + 每秒自动吐纳运功）。 */
     public static void tick(MinecraftServer server) {
         int ticks = server.getTicks();
+        if (ticks % 200 == 0 && !SKILL_COOLDOWN_UNTIL.isEmpty()) {
+            long nowTick = ticks;
+            SKILL_COOLDOWN_UNTIL.entrySet().removeIf(e -> nowTick >= e.getValue());
+        }
         boolean spawnParticles = (ticks % 6 == 0);
         boolean runCycle = (ticks % 20 == 0);
         if (!spawnParticles && !runCycle) {
@@ -91,17 +99,25 @@ public final class MeditationManager {
 
     /** 处理客户端周天运转小游戏命中：quality 1 = 气海命中(150%), 2 = 丹田完美周天(250%)。 */
     public static void handlePulse(ServerPlayerEntity player, int quality) {
-        if (!(player.currentScreenHandler instanceof MeditationScreenHandler handler)) {
+        if (!player.isAlive() || player.isSpectator()
+                || CultivationData.stage(player) == CultivationStage.MORTAL) {
             return;
         }
-        long now = player.getEntityWorld().getTime();
-        long last = LAST_PULSE_TICK.getOrDefault(player.getUuid(), 0L);
-        if (now - last < MIN_PULSE_INTERVAL_TICKS) {
+        if (quality < 1 || quality > 2) {
+            return;
+        }
+        if (!(player.currentScreenHandler instanceof MeditationScreenHandler handler)
+                || !handler.canUse(player)) {
+            return;
+        }
+        long now = player.getEntityWorld().getServer().getTicks();
+        Long last = LAST_PULSE_TICK.get(player.getUuid());
+        if (last != null && now - last < MIN_PULSE_INTERVAL_TICKS) {
             return;
         }
         LAST_PULSE_TICK.put(player.getUuid(), now);
 
-        boolean perfect = quality >= 2;
+        boolean perfect = quality == 2;
         double mult = perfect ? 2.5 : 1.5;
         performCycle(player, handler, mult, true);
         if (perfect) {

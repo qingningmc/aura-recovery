@@ -1,7 +1,6 @@
 package com.qingning.aura_recovery.block;
 
 import com.google.common.collect.Maps;
-import com.qingning.aura_recovery.entity.ModSigns;
 import com.qingning.aura_recovery.item.ModItems;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;

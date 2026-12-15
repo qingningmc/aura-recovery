@@ -12,7 +12,6 @@ import com.qingning.aura_recovery.dialogue.client.DialogueKeybind;
 import com.qingning.aura_recovery.dialogue.client.DialogueScreen;
 import com.qingning.aura_recovery.entity.ModBoats;
 import com.qingning.aura_recovery.entity.ModEntities;
-import com.qingning.aura_recovery.entity.ModSigns;
 import com.qingning.aura_recovery.entity.client.WanderingCultivatorRenderer;
 import com.qingning.aura_recovery.artifact.client.ForgingAnvilBlockEntityRenderer;
 import com.qingning.aura_recovery.artifact.client.ForgingAnvilHudRenderer;
@@ -195,7 +194,9 @@ public class Aura_Recoveryclient implements ClientModInitializer {
         com.qingning.aura_recovery.client.ui.XianxiaBannerHudRenderer.register();
         com.qingning.aura_recovery.cultivation.client.CultivationHudRenderer.register();
         com.qingning.aura_recovery.cultivation.client.SkillBarHudRenderer.register();
-        com.qingning.aura_recovery.animation.AnimationClientCommands.register();
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().isDevelopmentEnvironment()) {
+            com.qingning.aura_recovery.animation.AnimationClientCommands.register();
+        }
 
         // 神识感知：本地画描边（敌对红 / 友善蓝 / 中立白），只有本机玩家能看见
         ShenShiRenderer.register();
@@ -230,6 +231,11 @@ public class Aura_Recoveryclient implements ClientModInitializer {
                 ClientAuraState.update(payload.worldDensity(), payload.chunkBonus(), payload.totalDensity(), payload.epochOrdinal()));
         ClientPlayNetworking.registerGlobalReceiver(com.qingning.aura_recovery.network.SkillCooldownSyncPayload.ID, (payload, context) ->
                 com.qingning.aura_recovery.cultivation.client.SkillBarHudRenderer.onCooldownSync(payload));
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            com.qingning.aura_recovery.cultivation.client.SkillBarHudRenderer.clearClientState();
+            ClientAuraState.reset();
+            com.qingning.aura_recovery.artifact.PlayerArtifactPoseManager.clearClient();
+        });
         // 接收服务端下发的顶部非遮挡水墨横幅通知
         ClientPlayNetworking.registerGlobalReceiver(com.qingning.aura_recovery.network.XianxiaBannerPayload.ID, (payload, context) ->
                 com.qingning.aura_recovery.client.ui.XianxiaBannerHudRenderer.push(payload));

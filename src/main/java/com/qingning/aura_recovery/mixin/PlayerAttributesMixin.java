@@ -1,6 +1,6 @@
 package com.qingning.aura_recovery.mixin;
 
-import com.qingning.aura_recovery.datagen.AuraRecoveryAttributes;
+import com.qingning.aura_recovery.registry.AuraRecoveryAttributes;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.player.PlayerEntity;
 import org.spongepowered.asm.mixin.Mixin;

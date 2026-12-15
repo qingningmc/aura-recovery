@@ -7,7 +7,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import com.qingning.aura_recovery.datagen.AuraRecoveryAttributes;
+import com.qingning.aura_recovery.registry.AuraRecoveryAttributes;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.DefaultPermissions;
@@ -81,10 +81,12 @@ public final class CultivationCommands {
                                     .then(CommandManager.literal("list")
                                             .executes(CultivationCommands::listTechniques))
                                     .then(CommandManager.literal("learn")
+                                            .requires(source -> source.getPermissions().hasPermission(DefaultPermissions.GAMEMASTERS))
                                             .then(CommandManager.argument("id", IdentifierArgumentType.identifier())
                                                     .suggests(TECHNIQUE_SUGGESTIONS)
                                                     .executes(CultivationCommands::learnTechnique))))
                             .then(CommandManager.literal("practice")
+                                    .requires(source -> source.getPermissions().hasPermission(DefaultPermissions.GAMEMASTERS))
                                     .then(CommandManager.argument("id", IdentifierArgumentType.identifier())
                                             .suggests(TECHNIQUE_SUGGESTIONS)
                                             .executes(CultivationCommands::practice)))

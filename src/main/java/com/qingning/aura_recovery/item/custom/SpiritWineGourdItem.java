@@ -8,7 +8,7 @@ import com.qingning.aura_recovery.body.BodyRealm;
 import com.qingning.aura_recovery.cultivation.CultivationData;
 import com.qingning.aura_recovery.cultivation.CultivationProgression;
 import com.qingning.aura_recovery.cultivation.CultivationStage;
-import com.qingning.aura_recovery.datagen.AuraRecoveryAttributes;
+import com.qingning.aura_recovery.registry.AuraRecoveryAttributes;
 import com.qingning.aura_recovery.item.ModItems;
 import com.qingning.aura_recovery.particle.SpiritAuraParticleEffect;
 import com.qingning.aura_recovery.planting.SpiritWineData;

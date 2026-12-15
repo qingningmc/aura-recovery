@@ -37,6 +37,7 @@ import net.minecraft.storage.WriteView;
 import net.minecraft.text.Text;
 import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 import org.jspecify.annotations.Nullable;
 
@@ -58,6 +59,10 @@ public class SpiritSmelterBlockEntity extends BlockEntity implements NamedScreen
     public static final int FUEL_SLOT = 1;
     public static final int OUTPUT_SLOT = 2;
     public static final int TOTAL_SLOTS = 3;
+
+    private static final int[] TOP_SLOTS = new int[]{INPUT_SLOT};
+    private static final int[] SIDE_SLOTS = new int[]{FUEL_SLOT};
+    private static final int[] BOTTOM_SLOTS = new int[]{OUTPUT_SLOT, FUEL_SLOT};
 
     public static final int BASE_SMELT_TICKS = 80;
     public static final int FURNACE_COOK_TICKS = 100;
@@ -115,6 +120,63 @@ public class SpiritSmelterBlockEntity extends BlockEntity implements NamedScreen
     @Override
     public DefaultedList<ItemStack> getItems() {
         return this.inventory;
+    }
+
+    private boolean isFuelItem(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+        if (stack.isOf(ModItems.SPIRIT_STONE)) {
+            return true;
+        }
+        return this.world != null && this.world.getFuelRegistry().getFuelTicks(stack) > 0;
+    }
+
+    @Override
+    public int[] getAvailableSlots(Direction side) {
+        if (side == Direction.DOWN) {
+            return BOTTOM_SLOTS;
+        }
+        return side == Direction.UP ? TOP_SLOTS : SIDE_SLOTS;
+    }
+
+    @Override
+    public boolean isValid(int slot, ItemStack stack) {
+        if (slot == OUTPUT_SLOT) {
+            return false;
+        }
+        if (slot == FUEL_SLOT) {
+            ItemStack current = this.inventory.get(FUEL_SLOT);
+            return isFuelItem(stack) || (stack.isOf(Items.BUCKET) && !current.isOf(Items.BUCKET));
+        }
+        return slot == INPUT_SLOT;
+    }
+
+    @Override
+    public boolean canInsert(int slot, ItemStack stack, @Nullable Direction side) {
+        if (side == Direction.DOWN) {
+            return false;
+        }
+        if (slot == INPUT_SLOT) {
+            return side == null || side == Direction.UP;
+        }
+        if (slot == FUEL_SLOT) {
+            return side != Direction.UP && isValid(FUEL_SLOT, stack);
+        }
+        return false;
+    }
+
+    @Override
+    public boolean canExtract(int slot, ItemStack stack, Direction side) {
+        if (side == Direction.DOWN) {
+            if (slot == OUTPUT_SLOT) {
+                return true;
+            }
+            if (slot == FUEL_SLOT) {
+                return stack.isOf(Items.BUCKET);
+            }
+        }
+        return false;
     }
 
     @Override

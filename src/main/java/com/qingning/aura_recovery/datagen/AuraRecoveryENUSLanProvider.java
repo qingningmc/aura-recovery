@@ -316,7 +316,6 @@ public class AuraRecoveryENUSLanProvider extends FabricLanguageProvider {
         translationBuilder.add(ModBlocks.ANCIENT_DESK, "Ancient Scholar's Desk");
         translationBuilder.add("entity.minecraft.villager.aura_recovery.archaeologist", "Archaeologist");
         translationBuilder.add("entity.aura_recovery.wandering_cultivator", "Wandering Cultivator");
-        translationBuilder.add(ModItems.WANDERING_CULTIVATOR_SPAWN_EGG, "Wandering Cultivator Spawn Egg");
 
         // 浸灵木
         translationBuilder.add(ModBlocks.SPIRIT_LOG, "Spirit Log");
@@ -1314,7 +1313,6 @@ public class AuraRecoveryENUSLanProvider extends FabricLanguageProvider {
         translationBuilder.add(ModItems.SIKA_DEER_SPAWN_EGG, "Sika Deer Spawn Egg");
         translationBuilder.add(ModItems.KOI_FISH_SPAWN_EGG, "Koi Fish Spawn Egg");
         translationBuilder.add(ModItems.ROCK_LIZARD_SPAWN_EGG, "Rock Lizard Spawn Egg");
-        translationBuilder.add(ModItems.ARTISAN_NPC_SPAWN_EGG, "Jiuzhou Artisan Spawn Egg");
 
         translationBuilder.add("tooltip.aura_recovery.fox_fur_lined", "✦ Fox-Fur Lined (Freeze-Proof · Powder Snow Walk · Swift on Snow/Ice)");
         translationBuilder.add("tooltip.aura_recovery.fox_pelt_tuft", "Brushed or gifted from foxes; apply to any armor at a Smithing Table (no template needed)");

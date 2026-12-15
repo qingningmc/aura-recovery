@@ -49,8 +49,20 @@ public final class TalismanManager {
     }
 
     public static void handleCraft(ServerPlayerEntity player, CraftTalismanPayload payload) {
+        if (!player.isAlive() || player.isSpectator()) {
+            return;
+        }
         boolean creative = player.isCreative();
         PlayerInventory inv = player.getInventory();
+        boolean verifiedDesk = payload.onDesk() && isNearTalismanDesk(player);
+
+        boolean hasBrush = player.getMainHandStack().isOf(ModItems.SPIRIT_BRUSH)
+                || player.getOffHandStack().isOf(ModItems.SPIRIT_BRUSH)
+                || (verifiedDesk && hasItem(inv, ModItems.SPIRIT_BRUSH));
+        if (!creative && !hasBrush) {
+            player.sendMessage(Text.translatable("talisman.aura_recovery.need_brush"), true);
+            return;
+        }
 
         if (!creative && (!hasItem(inv, ModItems.YELLOW_TALISMAN_PAPER) || !hasItem(inv, ModItems.CINNABAR_INK))) {
             player.sendMessage(Text.translatable("talisman.aura_recovery.need_supplies"), true);
@@ -74,7 +86,6 @@ public final class TalismanManager {
         }
 
         // 服务端二次校验静案加持距离，并结合【修为境界 + 灵根天赋】结算最终评分与品阶上限
-        boolean verifiedDesk = payload.onDesk() && isNearTalismanDesk(player);
         int rawScore = Math.clamp(payload.score(), 10, 100);
         if (payload.onDesk() && !verifiedDesk) {
             rawScore = Math.max(10, rawScore - 6);

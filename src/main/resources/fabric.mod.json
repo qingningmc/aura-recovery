@@ -2,14 +2,14 @@
 	"schemaVersion": 1,
 	"id": "aura_recovery",
 	"version": "${version}",
-	"name": "Aura_Recovery",
+	"name": "Aura Recovery",
 	"description": "灵气复苏...天下生灵皆受其幸，修仙，成道！",
 	"authors": [
 		"Qingningmc"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://github.com/qingningmc/aura-recovery",
+		"sources": "https://github.com/qingningmc/aura-recovery"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/aura_recovery/icon.png",

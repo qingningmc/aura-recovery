@@ -12,7 +12,7 @@ import com.qingning.aura_recovery.cultivation.SpiritRootGrade;
 import com.qingning.aura_recovery.cultivation.SpiritStoneData;
 import com.qingning.aura_recovery.cultivation.SpiritStoneSize;
 import com.qingning.aura_recovery.cultivation.WorldAuraManager;
-import com.qingning.aura_recovery.datagen.AuraRecoveryAttributes;
+import com.qingning.aura_recovery.registry.AuraRecoveryAttributes;
 import com.qingning.aura_recovery.item.ModItems;
 import com.qingning.aura_recovery.particle.SpiritAuraParticleEffect;
 import net.minecraft.component.DataComponentTypes;

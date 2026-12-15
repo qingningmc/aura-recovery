@@ -3,6 +3,7 @@ package com.qingning.aura_recovery.tea;
 import com.qingning.aura_recovery.block.entity.ModBlockEntities;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.listener.ClientPlayPacketListener;
 import net.minecraft.network.packet.Packet;
@@ -10,6 +11,7 @@ import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.storage.ReadView;
 import net.minecraft.storage.WriteView;
+import net.minecraft.util.ItemScatterer;
 import net.minecraft.util.math.BlockPos;
 import org.jspecify.annotations.Nullable;
 
@@ -19,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 public class PlacedTeaBowlBlockEntity extends BlockEntity {
 
     private WhiskedTeaData teaData = WhiskedTeaData.DEFAULT;
+    private boolean suppressDropOnReplace = false;
 
     public PlacedTeaBowlBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.PLACED_TEA_BOWL, pos, state);
@@ -33,6 +36,20 @@ public class PlacedTeaBowlBlockEntity extends BlockEntity {
         markDirty();
         if (this.world != null && !this.world.isClient()) {
             this.world.updateListeners(this.pos, getCachedState(), getCachedState(), 3);
+        }
+    }
+
+    public void suppressDropOnReplace() {
+        this.suppressDropOnReplace = true;
+    }
+
+    @Override
+    public void onBlockReplaced(BlockPos pos, BlockState oldState) {
+        super.onBlockReplaced(pos, oldState);
+        if (!this.suppressDropOnReplace && this.world != null && !this.world.isClient()) {
+            this.suppressDropOnReplace = true;
+            ItemStack drop = WhiskedTeaBowlItem.createStack(this.teaData);
+            ItemScatterer.spawn(this.world, pos.getX() + 0.5, pos.getY() + 0.25, pos.getZ() + 0.5, drop);
         }
     }
 

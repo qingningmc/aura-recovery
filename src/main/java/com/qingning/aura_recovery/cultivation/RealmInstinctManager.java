@@ -6,6 +6,7 @@ import com.qingning.aura_recovery.network.CultivationInstinctPayload;
 import com.qingning.aura_recovery.network.XianxiaBannerPayload;
 import com.qingning.aura_recovery.particle.ModParticles;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -79,11 +80,42 @@ public final class RealmInstinctManager {
             return ActionResult.PASS;
         });
 
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            ServerPlayerEntity player = handler.player;
+            if (!player.isCreative() && !player.isSpectator()
+                    && !SwordFlightManager.isFlying(player.getUuid())
+                    && CultivationData.nascentEscapeTicks(player) <= 0) {
+                if (player.getAbilities().allowFlying
+                        || player.getAbilities().flying
+                        || Math.abs(player.getAbilities().getFlySpeed() - 0.05F) > 1e-4F) {
+                    player.getAbilities().allowFlying = false;
+                    player.getAbilities().flying = false;
+                    player.getAbilities().setFlySpeed(0.05F);
+                    player.sendAbilitiesUpdate();
+                }
+            }
+        });
+
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
-            UUID id = handler.player.getUuid();
+            ServerPlayerEntity player = handler.player;
+            UUID id = player.getUuid();
             USED_AIR_JUMP.remove(id);
             GLIDING_PLAYERS.remove(id);
             WATER_WALK_TICKS.remove(id);
+            if (CultivationData.nascentEscapeTicks(player) > 0) {
+                finishNascentEscape(player, false);
+            }
+        });
+
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+            for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
+                if (CultivationData.nascentEscapeTicks(player) > 0) {
+                    finishNascentEscape(player, false);
+                }
+            }
+            USED_AIR_JUMP.clear();
+            GLIDING_PLAYERS.clear();
+            WATER_WALK_TICKS.clear();
         });
     }
 
@@ -101,7 +133,7 @@ public final class RealmInstinctManager {
     private static void tryAirJump(ServerPlayerEntity player) {
         if (!player.isAlive() || player.isSpectator() || player.isOnGround()
                 || player.isTouchingWater() || player.hasVehicle()
-                || player.getAbilities().flying || SwordFlightManager.isClientFlying(player.getId())) {
+                || player.getAbilities().flying || SwordFlightManager.isFlying(player.getUuid())) {
             return;
         }
         CultivationStage stage = CultivationData.stage(player);
@@ -424,7 +456,13 @@ public final class RealmInstinctManager {
             return;
         }
 
-        // 8 秒生还结束：消耗大量灵气重塑肉身，恢复 40% 气血并进入 60 秒元气虚弱期
+        finishNascentEscape(player, true);
+    }
+
+    private static void finishNascentEscape(ServerPlayerEntity player, boolean playEffects) {
+        CultivationData.setNascentEscapeTicks(player, 0);
+
+        // 8 秒生还结束（或断线/停服兜底清理）：消耗大量灵气重塑肉身，恢复 40% 气血并进入 60 秒元气虚弱期
         EntityAttributeInstance scaleAttr = player.getAttributeInstance(EntityAttributes.SCALE);
         if (scaleAttr != null) {
             scaleAttr.removeModifier(NASCENT_SCALE_MOD_ID);
@@ -443,6 +481,11 @@ public final class RealmInstinctManager {
         player.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, 1200, 0, false, true, true));
         player.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 1200, 0, false, true, true));
 
+        if (!playEffects) {
+            return;
+        }
+
+        ServerWorld sw = player.getEntityWorld();
         VfxBroadcast.groundBaguaRing(sw, player.getX(), player.getY(), player.getZ(), 0x8AF4DC, 2.2F, 28, -1);
         sw.spawnParticles(ModParticles.runeGlyph(0x8AF4DC, 1.3F), player.getX(), player.getY() + 1.0, player.getZ(), 10, 0.5, 0.6, 0.5, 0.03);
         sw.playSound(null, player.getX(), player.getY(), player.getZ(),

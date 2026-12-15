@@ -19,6 +19,7 @@ import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.storage.ReadView;
 import net.minecraft.storage.WriteView;
+import net.minecraft.util.ItemScatterer;
 import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -90,6 +91,18 @@ public class ForgingAnvilBlockEntity extends BlockEntity {
         if (data.temperature() > 0) {
             held.set(ModDataComponents.HOT_BLANK_DATA, data.cooledBy(1));
             anvil.sync();
+        }
+    }
+
+    @Override
+    public void onBlockReplaced(BlockPos pos, BlockState oldState) {
+        super.onBlockReplaced(pos, oldState);
+        if (this.world != null && !this.world.isClient()) {
+            ItemStack held = this.slot.get(0);
+            if (!held.isEmpty()) {
+                this.slot.set(0, ItemStack.EMPTY);
+                ItemScatterer.spawn(this.world, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, held);
+            }
         }
     }
 

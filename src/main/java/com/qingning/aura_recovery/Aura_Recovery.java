@@ -6,10 +6,10 @@ import com.qingning.aura_recovery.block.entity.ModBlockEntities;
 import com.qingning.aura_recovery.cultivation.*;
 import com.qingning.aura_recovery.dialogue.DialogueManager;
 import com.qingning.aura_recovery.entity.ModEntities;
-import com.qingning.aura_recovery.datagen.AuraRecoveryAttributes;
-import com.qingning.aura_recovery.datagen.AuraRecoveryBlockTypes;
-import com.qingning.aura_recovery.datagen.AuraRecoveryTrunkProvider;
-import com.qingning.aura_recovery.datagen.AuraRecoveryTreeDecoratorProvider;
+import com.qingning.aura_recovery.registry.AuraRecoveryAttributes;
+import com.qingning.aura_recovery.registry.AuraRecoveryBlockTypes;
+import com.qingning.aura_recovery.registry.AuraRecoveryTrunkProvider;
+import com.qingning.aura_recovery.registry.AuraRecoveryTreeDecoratorProvider;
 import com.qingning.aura_recovery.item.ModItemGroups;
 import com.qingning.aura_recovery.item.ModItems;
 import com.qingning.aura_recovery.network.AuraDensitySyncPayload;
@@ -41,24 +41,16 @@ import org.slf4j.LoggerFactory;
 
 public class Aura_Recovery implements ModInitializer {
 	public static final String MOD_ID = "aura_recovery";
-
-	// This logger is used to write text to the console and the log file.
-	// It is considered best practice to use your mod id as the logger's name.
-	// That way, it's clear which mod wrote info, warnings, and errors.
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	@Override
 	public void onInitialize() {
-		// This code runs as soon as Minecraft is in a mod-load-ready state.
-		// However, some things (like resources) may still be uninitialized.
-		// Proceed with mild caution.
 		ModDataComponents.register();
 		SpiritStoneUpgradeRecipe.register();
 		com.qingning.aura_recovery.fauna.FoxFurLiningSmithingRecipe.register();
 		ModEntities.register();
 		ModItems.initialize();
 		ModBlocks.registerModBlocks();
-//		ModWoodBlocks.initialize();
 		ModItemGroups.registerModItemGroups();
 		ModBlockEntities.registerBlockEntities();
 		ModScreenHandlers.registerScreenHandlers();

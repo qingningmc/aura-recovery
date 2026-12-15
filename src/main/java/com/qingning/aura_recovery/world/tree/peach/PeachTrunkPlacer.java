@@ -3,7 +3,7 @@ package com.qingning.aura_recovery.world.tree.peach;
 import com.google.common.collect.Lists;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.qingning.aura_recovery.datagen.AuraRecoveryTrunkProvider;
+import com.qingning.aura_recovery.registry.AuraRecoveryTrunkProvider;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;

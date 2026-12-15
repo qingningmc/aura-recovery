@@ -16,7 +16,6 @@ import com.qingning.aura_recovery.block.custom.RoofTileSheetBlock;
 import com.qingning.aura_recovery.block.custom.SectStoneLanternBlock;
 import com.qingning.aura_recovery.block.custom.SpiritHerbBlock;
 import com.qingning.aura_recovery.cultivation.SpiritElement;
-import com.qingning.aura_recovery.entity.ModSigns;
 import com.qingning.aura_recovery.item.custom.SpiritHerbBlockItem;
 import com.qingning.aura_recovery.world.tree.ModTreeGenerator;
 import com.terraformersmc.terraform.sign.api.block.TerraformSignBlockHelper;
@@ -38,7 +37,6 @@ import net.minecraft.util.Identifier;
 
 import java.util.function.Function;
 
-import static com.qingning.aura_recovery.entity.ModSigns.*;
 import static net.minecraft.block.Blocks.*;
 
 

@@ -6,8 +6,10 @@ import com.qingning.aura_recovery.network.XianxiaBannerPayload;
 import com.qingning.aura_recovery.world.biome.JiuzhouBiomeSource;
 import com.qingning.aura_recovery.world.biome.JiuzhouRegion;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.command.DefaultPermissions;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.network.packet.s2c.play.PositionFlag;
@@ -19,6 +21,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
+import net.minecraft.util.Util;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
@@ -28,7 +31,10 @@ import net.minecraft.world.biome.source.BiomeCoords;
 import net.minecraft.world.biome.source.BiomeSource;
 import net.minecraft.world.chunk.WorldChunk;
 
+import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 九州「入世择州」服务端核心管理器：
@@ -39,6 +45,12 @@ import java.util.Set;
  * </ul>
  */
 public final class JiuzhouOriginManager {
+
+    private static final long ORIGIN_CHOICE_COOLDOWN_MS = 3000L;
+    /** 管理员通过 /jiuzhou_origin 颁发的一次性重选许可。 */
+    private static final Set<UUID> ADMIN_RESELECT_PERMITS = ConcurrentHashMap.newKeySet();
+    /** 玩家级择州发包冷却，防止高频触发区块加载。 */
+    private static final Map<UUID, Long> LAST_CHOICE_MS = new ConcurrentHashMap<>();
 
     private JiuzhouOriginManager() {
     }
@@ -62,16 +74,29 @@ public final class JiuzhouOriginManager {
             context.server().execute(() -> applyOriginChoice(player, JiuzhouRegion.byId(payload.regionId())));
         });
 
-        // 3. 随时重新打开《九州舆图》择州界面的指令
+        // 3. 管理员重新打开《九州舆图》择州界面的指令
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 dispatcher.register(CommandManager.literal("jiuzhou_origin")
+                        .requires(source -> source.getPermissions().hasPermission(DefaultPermissions.GAMEMASTERS))
                         .executes(ctx -> {
                             ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
+                            ADMIN_RESELECT_PERMITS.add(player.getUuid());
                             if (ServerPlayNetworking.canSend(player, OpenOriginScreenPayload.ID)) {
                                 ServerPlayNetworking.send(player, new OpenOriginScreenPayload(false));
                             }
                             return 1;
                         })));
+
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            UUID id = handler.player.getUuid();
+            ADMIN_RESELECT_PERMITS.remove(id);
+            LAST_CHOICE_MS.remove(id);
+        });
+
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+            ADMIN_RESELECT_PERMITS.clear();
+            LAST_CHOICE_MS.clear();
+        });
     }
 
     public static boolean isJiuzhouWorld(ServerWorld overworld) {
@@ -83,9 +108,22 @@ public final class JiuzhouOriginManager {
 
     public static void applyOriginChoice(ServerPlayerEntity player, JiuzhouRegion region) {
         ServerWorld overworld = player.getEntityWorld().getServer().getWorld(World.OVERWORLD);
-        if (overworld == null) {
+        if (overworld == null || !isJiuzhouWorld(overworld)) {
             return;
         }
+
+        UUID playerId = player.getUuid();
+        long nowMs = Util.getMeasuringTimeMs();
+        Long lastMs = LAST_CHOICE_MS.get(playerId);
+        if (lastMs != null && nowMs - lastMs < ORIGIN_CHOICE_COOLDOWN_MS) {
+            return;
+        }
+
+        if (JiuzhouOriginData.hasChosenOrigin(player) && !ADMIN_RESELECT_PERMITS.remove(playerId)) {
+            return;
+        }
+        ADMIN_RESELECT_PERMITS.remove(playerId);
+        LAST_CHOICE_MS.put(playerId, nowMs);
 
         JiuzhouOriginData.setOrigin(player, region);
         BlockPos landingPos = findSafeLandingSpot(overworld, region);

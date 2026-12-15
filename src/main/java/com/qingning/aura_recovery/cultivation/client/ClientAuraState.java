@@ -23,6 +23,11 @@ public final class ClientAuraState {
         currentEpoch = values[Math.clamp(epochOrdinal, 0, values.length - 1)];
     }
 
+    public static void reset() {
+        current = new WorldAuraManager.AuraReading(1.0, 0.0, 1.0);
+        currentEpoch = WorldAuraEpoch.DEPLETED;
+    }
+
     public static WorldAuraManager.AuraReading current() {
         return current;
     }

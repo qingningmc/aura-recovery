@@ -155,15 +155,15 @@ public class GuqinBlock extends BlockWithEntity {
     public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
         if (!world.isClient()) {
             BlockPos headPos = getHeadPos(pos, state);
-            if (state.get(TAIL)) {
-                BlockState headState = world.getBlockState(headPos);
-                if (headState.isOf(this) && !headState.get(TAIL)) {
-                    if (!player.isCreative() && world.getBlockEntity(headPos) instanceof GuqinBlockEntity be) {
-                        ItemStack drop = GuqinItem.createStackWithCustomName(be.getArtifactData(), be.getCustomName());
-                        ItemScatterer.spawn(world, headPos.getX() + 0.5, headPos.getY() + 0.25, headPos.getZ() + 0.5, drop);
-                    }
-                    world.setBlockState(headPos, Blocks.AIR.getDefaultState(), Block.NOTIFY_ALL | Block.SKIP_DROPS);
-                }
+            if (player.isCreative() && world.getBlockEntity(headPos) instanceof GuqinBlockEntity be) {
+                be.suppressDropOnReplace();
+            }
+            BlockPos otherPos = state.get(TAIL)
+                    ? headPos
+                    : headPos.offset(tailDirection(state.get(FACING)));
+            BlockState otherState = world.getBlockState(otherPos);
+            if (otherState.isOf(this) && otherState.get(TAIL) != state.get(TAIL)) {
+                world.setBlockState(otherPos, Blocks.AIR.getDefaultState(), Block.NOTIFY_LISTENERS | Block.SKIP_DROPS);
             }
         }
         return super.onBreak(world, pos, state, player);
@@ -196,6 +196,7 @@ public class GuqinBlock extends BlockWithEntity {
                 if (world.getBlockEntity(headPos) instanceof GuqinBlockEntity be) {
                     data = be.getArtifactData();
                     name = be.getCustomName();
+                    be.suppressDropOnReplace();
                 }
                 if (!player.isCreative()) {
                     ItemStack stack = GuqinItem.createStackWithCustomName(data, name);
@@ -204,7 +205,7 @@ public class GuqinBlock extends BlockWithEntity {
                     }
                 }
                 BlockPos tailPos = headPos.offset(tailDirection(state.get(FACING)));
-                world.setBlockState(tailPos, Blocks.AIR.getDefaultState(), Block.NOTIFY_ALL | Block.SKIP_DROPS);
+                world.setBlockState(tailPos, Blocks.AIR.getDefaultState(), Block.NOTIFY_LISTENERS | Block.SKIP_DROPS);
                 world.setBlockState(headPos, Blocks.AIR.getDefaultState(), Block.NOTIFY_ALL | Block.SKIP_DROPS);
                 world.playSound(null, headPos, SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.BLOCKS, 0.8F, 1.1F);
             }
@@ -233,13 +234,7 @@ public class GuqinBlock extends BlockWithEntity {
 
     @Override
     protected List<ItemStack> getDroppedStacks(BlockState state, LootWorldContext.Builder builder) {
-        if (state.get(TAIL)) {
-            return List.of();
-        }
-        BlockEntity be = builder.getOptional(LootContextParameters.BLOCK_ENTITY);
-        if (be instanceof GuqinBlockEntity gbe) {
-            return List.of(GuqinItem.createStackWithCustomName(gbe.getArtifactData(), gbe.getCustomName()));
-        }
-        return List.of(GuqinItem.createStackWithCustomName(ArtifactData.DEFAULT, ""));
+        // 统一由 GuqinBlockEntity#onBlockReplaced 负责无损掉落，避免与战利品表重复掉落或丢失数据
+        return List.of();
     }
 }

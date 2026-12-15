@@ -22,7 +22,8 @@ public abstract class PlayerInstinctMixin {
     @Inject(method = "canConsume", at = @At("HEAD"), cancellable = true)
     private void aura_recovery$allowExcessEating(boolean ignoreHunger, CallbackInfoReturnable<Boolean> cir) {
         PlayerEntity self = (PlayerEntity) (Object) this;
-        if (CultivationData.stage(self).ordinal() >= CultivationStage.FOUNDATION_ESTABLISHMENT.ordinal()) {
+        if (!self.getAbilities().invulnerable
+                && CultivationData.stage(self).ordinal() >= CultivationStage.FOUNDATION_ESTABLISHMENT.ordinal()) {
             cir.setReturnValue(true);
         }
     }

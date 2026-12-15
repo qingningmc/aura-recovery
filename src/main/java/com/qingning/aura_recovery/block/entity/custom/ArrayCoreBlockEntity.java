@@ -1,13 +1,14 @@
 package com.qingning.aura_recovery.block.entity.custom;
 
 import com.qingning.aura_recovery.alchemy.PillGrade;
+import com.qingning.aura_recovery.block.ModBlocks;
 import com.qingning.aura_recovery.block.custom.ArrayCoreBlock;
 import com.qingning.aura_recovery.block.entity.ModBlockEntities;
 import com.qingning.aura_recovery.cultivation.CultivationData;
 import com.qingning.aura_recovery.cultivation.CultivationProgression;
 import com.qingning.aura_recovery.cultivation.CultivationStage;
 import com.qingning.aura_recovery.cultivation.SpiritElement;
-import com.qingning.aura_recovery.datagen.AuraRecoveryAttributes;
+import com.qingning.aura_recovery.registry.AuraRecoveryAttributes;
 import com.qingning.aura_recovery.formation.FormationAnalyzer;
 import com.qingning.aura_recovery.formation.FormationType;
 import com.qingning.aura_recovery.particle.SpiritAuraParticleEffect;
@@ -164,10 +165,28 @@ public class ArrayCoreBlockEntity extends BlockEntity {
     }
 
     public void deactivate(ServerWorld world, boolean playSound) {
+        boolean wasActive = this.active;
         this.active = false;
-        for (BlockPos inkPos : this.linkedInks) {
-            if (world.getBlockEntity(inkPos) instanceof ArrayInkBlockEntity ink) {
-                ink.setFormationState(false, ArrayInkBlockEntity.DEFAULT_INK_COLOR, null);
+        if (this.linkedInks.isEmpty() && wasActive) {
+            // 兜底重扫旧存档中未持久化 linkedInks 的关联阵墨
+            int scanR = Math.max(this.radius + 2, 12);
+            for (int dx = -scanR; dx <= scanR; dx++) {
+                for (int dy = -2; dy <= 2; dy++) {
+                    for (int dz = -scanR; dz <= scanR; dz++) {
+                        BlockPos bp = this.pos.add(dx, dy, dz);
+                        if (world.getBlockState(bp).isOf(ModBlocks.ARRAY_INK)
+                                && world.getBlockEntity(bp) instanceof ArrayInkBlockEntity ink
+                                && this.pos.equals(ink.getLinkedCorePos())) {
+                            ink.setFormationState(false, ArrayInkBlockEntity.DEFAULT_INK_COLOR, null);
+                        }
+                    }
+                }
+            }
+        } else {
+            for (BlockPos inkPos : this.linkedInks) {
+                if (world.getBlockEntity(inkPos) instanceof ArrayInkBlockEntity ink) {
+                    ink.setFormationState(false, ArrayInkBlockEntity.DEFAULT_INK_COLOR, null);
+                }
             }
         }
         this.linkedInks.clear();
@@ -175,6 +194,14 @@ public class ArrayCoreBlockEntity extends BlockEntity {
         markDirty();
         if (playSound) {
             world.playSound(null, this.pos, SoundEvents.BLOCK_BEACON_DEACTIVATE, SoundCategory.BLOCKS, 0.7F, 1.1F);
+        }
+    }
+
+    @Override
+    public void onBlockReplaced(BlockPos pos, BlockState oldState) {
+        super.onBlockReplaced(pos, oldState);
+        if (this.world instanceof ServerWorld sw && (this.active || !this.linkedInks.isEmpty())) {
+            deactivate(sw, false);
         }
     }
 
@@ -255,7 +282,7 @@ public class ArrayCoreBlockEntity extends BlockEntity {
                             BlockState bs = sw.getBlockState(bp);
                             if (bs.getBlock() instanceof com.qingning.aura_recovery.block.custom.SpiritSoilBlock) {
                                 com.qingning.aura_recovery.block.custom.SpiritSoilBlock.pulseFromFormation(sw, bp, bs, mult);
-                            } else if (sw.getBlockEntity(bp) instanceof BrewingJarBlockEntity jar) {
+                            } else if (bs.isOf(ModBlocks.BREWING_JAR) && sw.getBlockEntity(bp) instanceof BrewingJarBlockEntity jar) {
                                 jar.pulseFromFormation(sw, mult);
                             }
                         }
@@ -328,6 +355,8 @@ public class ArrayCoreBlockEntity extends BlockEntity {
         this.radius = Math.max(2, view.getInt("Radius", 3));
         this.enclosedBlocks = Math.max(4, view.getInt("Area", 9));
         this.energy = Math.max(0, view.getInt("Energy", 0));
+        this.linkedInks.clear();
+        view.read("LinkedInks", BlockPos.CODEC.listOf()).ifPresent(this.linkedInks::addAll);
     }
 
     @Override
@@ -340,5 +369,8 @@ public class ArrayCoreBlockEntity extends BlockEntity {
         view.putInt("Radius", this.radius);
         view.putInt("Area", this.enclosedBlocks);
         view.putInt("Energy", this.energy);
+        if (!this.linkedInks.isEmpty()) {
+            view.put("LinkedInks", BlockPos.CODEC.listOf(), this.linkedInks);
+        }
     }
 }

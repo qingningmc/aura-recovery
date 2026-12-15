@@ -337,7 +337,6 @@ public class AuraRecoveryZHCNLanProvider extends FabricLanguageProvider {
         translationBuilder.add("block.aura_recovery.ancient_desk", "古籍案");
         translationBuilder.add("entity.minecraft.villager.aura_recovery.archaeologist", "考古学家");
         translationBuilder.add("entity.aura_recovery.wandering_cultivator", "清风道人 · 云游修士");
-        translationBuilder.add("item.aura_recovery.wandering_cultivator_spawn_egg", "云游修士刷怪蛋");
 
         // ---- 浸灵木 ----
         translationBuilder.add("block.aura_recovery.spirit_log", "浸灵木原木");
@@ -1336,7 +1335,6 @@ public class AuraRecoveryZHCNLanProvider extends FabricLanguageProvider {
         translationBuilder.add(ModItems.SIKA_DEER_SPAWN_EGG, "梅花鹿刷怪蛋");
         translationBuilder.add(ModItems.KOI_FISH_SPAWN_EGG, "锦鲤刷怪蛋");
         translationBuilder.add(ModItems.ROCK_LIZARD_SPAWN_EGG, "岩蜥刷怪蛋");
-        translationBuilder.add(ModItems.ARTISAN_NPC_SPAWN_EGG, "九州匠人生成蛋");
 
         translationBuilder.add("tooltip.aura_recovery.fox_fur_lined", "✦ 狐绒暖衬（防冻伤 · 细雪不陷 · 踏雪疾步）");
         translationBuilder.add("tooltip.aura_recovery.fox_pelt_tuft", "轻刷或喂桃予狐狸所得；于锻造台为任意盔甲加衬（无需模板）");

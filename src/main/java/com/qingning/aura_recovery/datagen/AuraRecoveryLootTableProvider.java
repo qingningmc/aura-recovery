@@ -1,6 +1,5 @@
 package com.qingning.aura_recovery.datagen;
 
-import com.jcraft.jorbis.Block;
 import com.qingning.aura_recovery.block.ModBlocks;
 import com.qingning.aura_recovery.item.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -69,7 +68,14 @@ public class AuraRecoveryLootTableProvider extends FabricBlockLootTableProvider 
         addDrop(ModBlocks.ANCIENT_DESK);
         addDrop(ModBlocks.ANCIENT_DAO_STELE);
         addDrop(ModBlocks.ANCIENT_SWORD_STELE);
-        addDrop(ModBlocks.MEDICINAL_BATH_TUB);
+        // 2x2x2 灵药浴桶：仅主控角(part=0)掉落本体（其余 7 格破坏时由 MedicinalBathTubBlock#onBreak 补掉 1 个）
+        addDrop(ModBlocks.MEDICINAL_BATH_TUB, block -> LootTable.builder().pool(
+                addSurvivesExplosionCondition(block, net.minecraft.loot.LootPool.builder()
+                        .rolls(net.minecraft.loot.provider.number.ConstantLootNumberProvider.create(1.0F))
+                        .with(ItemEntry.builder(block))
+                        .conditionally(net.minecraft.loot.condition.BlockStatePropertyLootCondition.builder(block)
+                                .properties(net.minecraft.predicate.StatePredicate.Builder.create()
+                                        .exactMatch(com.qingning.aura_recovery.block.custom.MedicinalBathTubBlock.PART, 0))))));
         addDrop(ModBlocks.SPIRIT_SOIL);
         addDrop(ModBlocks.BREWING_JAR);
 
@@ -293,21 +299,4 @@ public class AuraRecoveryLootTableProvider extends FabricBlockLootTableProvider 
         addDrop(ModBlocks.JADE_BAMBOO_VASE);
 
     }
-
-/*    public LootTable.Builder copperOreLikeDrops(Block drop, Item dropItem) {
-
-        RegistryWrapper.Impl<Enchantment> impl = this.registries.getOrThrow(RegistryKeys.ENCHANTMENT);
-
-        return this.dropsWithSilkTouch(
-                drop,
-                (LootPoolEntry.Builder<?>)this.applyExplosionDecay(
-                        (ItemConvertible) drop,
-                        ItemEntry.builder(dropItem)
-                        .apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(2.0f,5.0f)))
-                        .apply(ApplyBonusLootFunction.oreDrops(impl.getOrThrow(Enchantments.FORTUNE)))
-                )
-        );
-    }
-
- */
 }

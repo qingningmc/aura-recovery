@@ -8,7 +8,7 @@ import com.qingning.aura_recovery.cultivation.CultivationStage;
 import com.qingning.aura_recovery.cultivation.SpiritElement;
 import com.qingning.aura_recovery.cultivation.SpiritStoneData;
 import com.qingning.aura_recovery.cultivation.SpiritStoneSize;
-import com.qingning.aura_recovery.datagen.AuraRecoveryAttributes;
+import com.qingning.aura_recovery.registry.AuraRecoveryAttributes;
 import com.qingning.aura_recovery.item.ModItems;
 import com.qingning.aura_recovery.item.custom.SpiritStoneItem;
 import com.qingning.aura_recovery.network.DialogueOpenPayload;

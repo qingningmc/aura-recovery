@@ -2,12 +2,8 @@ package com.qingning.aura_recovery.artifact;
 
 import com.qingning.aura_recovery.network.ArtifactPoseSyncPayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.Hand;
 import net.minecraft.util.Util;
 import org.jspecify.annotations.Nullable;
 
@@ -20,7 +16,7 @@ import java.util.concurrent.ConcurrentHashMap;
  *   <li>服务端在玩家出招、招架、抚琴、吹笛或挥扇时调用 {@link #broadcastPose} 同步至周围可见玩家；</li>
  *   <li>客户端缓存每位玩家实体当前的 {@link ActivePose}（含动作剪辑 ID、起始时间戳、脉冲时间）；</li>
  *   <li>若日后接入专属自定义动作模组/系统，只需调用 {@link #setExternalAnimatorHook}（第三人称全身骨骼）
- *       或 {@link #setExternalFirstPersonHook}（第一人称手臂持器）注册接管器，即可无缝屏蔽默认程序化轨迹并移交控制权！</li>
+ *       或客户端侧 {@code ArtifactFirstPersonHookRegistry#setExternalFirstPersonHook}（第一人称手臂持器）注册接管器，即可无缝屏蔽默认程序化轨迹并移交控制权！</li>
  * </ul>
  */
 public final class PlayerArtifactPoseManager {
@@ -33,15 +29,6 @@ public final class PlayerArtifactPoseManager {
         boolean applyCustomPose(int entityId, ArtifactPoseType pose, float elapsedSeconds, float notePulse);
     }
 
-    @FunctionalInterface
-    public interface ExternalFirstPersonHook {
-        /**
-         * @return 返回 {@code true} 表示外部自定义动作系统已接管第一人称武器/法宝动作矩阵。
-         */
-        boolean applyCustomFirstPerson(PlayerEntity player, Hand hand, ItemStack stack,
-                                       ArtifactPoseType pose, float progress, MatrixStack matrices);
-    }
-
     public record ActivePose(
             ArtifactPoseType pose,
             long startMs,
@@ -52,7 +39,6 @@ public final class PlayerArtifactPoseManager {
 
     private static final Map<Integer, ActivePose> CLIENT_POSES = new ConcurrentHashMap<>();
     private static volatile @Nullable ExternalAnimatorHook externalHook = null;
-    private static volatile @Nullable ExternalFirstPersonHook externalFirstPersonHook = null;
 
     private PlayerArtifactPoseManager() {
     }
@@ -64,15 +50,6 @@ public final class PlayerArtifactPoseManager {
 
     public static @Nullable ExternalAnimatorHook getExternalAnimatorHook() {
         return externalHook;
-    }
-
-    /** 供日后自定义动作系统注册第一人称持器接管钩子。 */
-    public static void setExternalFirstPersonHook(@Nullable ExternalFirstPersonHook hook) {
-        externalFirstPersonHook = hook;
-    }
-
-    public static @Nullable ExternalFirstPersonHook getExternalFirstPersonHook() {
-        return externalFirstPersonHook;
     }
 
     /** 服务端广播玩家当前的持器/连招/招架/演奏姿态。 */

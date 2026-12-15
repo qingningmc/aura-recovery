@@ -1,6 +1,6 @@
 package com.qingning.aura_recovery.cultivation;
 
-import com.qingning.aura_recovery.datagen.AuraRecoveryAttributes;
+import com.qingning.aura_recovery.registry.AuraRecoveryAttributes;
 import com.qingning.aura_recovery.dialogue.DialogueData;
 import com.qingning.aura_recovery.dialogue.RemnantSoulDialogue;
 import com.qingning.aura_recovery.item.ModItems;
@@ -77,17 +77,19 @@ public final class CultivationEvents {
             if (hand == Hand.MAIN_HAND && !player.isSpectator()) {
                 net.minecraft.block.BlockState st = world.getBlockState(pos);
                 if (st.isOf(com.qingning.aura_recovery.block.ModBlocks.TABLETOP_ORNAMENTS)) {
-                    long now = net.minecraft.util.Util.getMeasuringTimeMs();
-                    long prev = LAST_ORNAMENT_POP_MS.getOrDefault(player.getUuid(), 0L);
-                    if (now - prev >= 180L) {
-                        LAST_ORNAMENT_POP_MS.put(player.getUuid(), now);
-                        net.minecraft.util.hit.HitResult ray = player.raycast(5.5, 0.0F, false);
-                        net.minecraft.util.math.Vec3d hitVec = (ray instanceof net.minecraft.util.hit.BlockHitResult bhr
-                                && bhr.getBlockPos().equals(pos))
-                                ? bhr.getPos()
-                                : net.minecraft.util.math.Vec3d.ofCenter(pos);
-                        com.qingning.aura_recovery.block.custom.TabletopOrnamentBlock.tryPopSingleQuadrant(
-                                world, pos, st, player, hitVec);
+                    if (!world.isClient()) {
+                        long now = net.minecraft.util.Util.getMeasuringTimeMs();
+                        long prev = LAST_ORNAMENT_POP_MS.getOrDefault(player.getUuid(), 0L);
+                        if (now - prev >= 180L) {
+                            LAST_ORNAMENT_POP_MS.put(player.getUuid(), now);
+                            net.minecraft.util.hit.HitResult ray = player.raycast(5.5, 0.0F, false);
+                            net.minecraft.util.math.Vec3d hitVec = (ray instanceof net.minecraft.util.hit.BlockHitResult bhr
+                                    && bhr.getBlockPos().equals(pos))
+                                    ? bhr.getPos()
+                                    : net.minecraft.util.math.Vec3d.ofCenter(pos);
+                            com.qingning.aura_recovery.block.custom.TabletopOrnamentBlock.tryPopSingleQuadrant(
+                                    world, pos, st, player, hitVec);
+                        }
                     }
                     return ActionResult.SUCCESS;
                 }
@@ -97,6 +99,15 @@ public final class CultivationEvents {
         ServerTickEvents.END_SERVER_TICK.register(CultivationEvents::onServerTick);
         net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
                 com.qingning.aura_recovery.compendium.CompendiumUnlockTracker.ensureStarterBooks(handler.getPlayer()));
+        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            java.util.UUID id = handler.getPlayer().getUuid();
+            LAST_ORNAMENT_POP_MS.remove(id);
+            HERO_OF_VILLAGE_TRACKED.remove(id);
+            LAST_SOUL_NAUSEA_TICK.remove(id);
+            MeditationManager.onPlayerDisconnect(id);
+            com.qingning.aura_recovery.body.BodyManager.onPlayerDisconnect(id);
+            CultivationSkillManager.onPlayerDisconnect(id);
+        });
         ServerPlayerEvents.COPY_FROM.register(CultivationEvents::onPlayerCopy);
         ServerLivingEntityEvents.AFTER_DEATH.register(CultivationEvents::onEntityKilled);
         ServerLivingEntityEvents.ALLOW_DAMAGE.register(com.qingning.aura_recovery.artifact.WeaponCombatManager::allowIncomingDamage);
@@ -287,6 +298,10 @@ public final class CultivationEvents {
         com.qingning.aura_recovery.block.custom.AncientDaoSteleBlock.tickComprehensions(server);
         com.qingning.aura_recovery.block.custom.AncientSwordSteleBlock.tickComprehensions(server);
         int ticks = server.getTicks();
+        if (ticks % 200 == 0 && !FOX_BRUSH_COOLDOWNS.isEmpty()) {
+            long worldTime = server.getOverworld().getTime();
+            FOX_BRUSH_COOLDOWNS.entrySet().removeIf(e -> worldTime >= e.getValue());
+        }
         if (ticks % CultivationProgression.QI_ABSORB_INTERVAL_TICKS != 0) {
             return;
         }

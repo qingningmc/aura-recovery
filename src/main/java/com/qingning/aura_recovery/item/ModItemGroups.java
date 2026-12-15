@@ -8,7 +8,6 @@ import com.qingning.aura_recovery.block.ModBlocks;
 import com.qingning.aura_recovery.cultivation.SpiritElement;
 import com.qingning.aura_recovery.cultivation.SpiritStoneData;
 import com.qingning.aura_recovery.cultivation.SpiritStoneSize;
-import com.qingning.aura_recovery.entity.ModSigns;
 import com.qingning.aura_recovery.item.custom.CultivationPillItem;
 import com.qingning.aura_recovery.item.custom.FlyingSwordItem;
 import com.qingning.aura_recovery.item.custom.SpiritHerbBlockItem;
@@ -78,12 +77,6 @@ public class ModItemGroups {
                         entries.add(ModBlocks.EAVE_WIND_CHIME);
                         entries.add(ModBlocks.CERAMIC_KILN);
                         entries.add(ModBlocks.KILN_BRICK);
-                        if (ModSigns.spiritwoodsignItem != null) {
-                            entries.add(ModSigns.spiritwoodsignItem);
-                        }
-                        if (ModSigns.spiritwoodhangingSignItem != null) {
-                            entries.add(ModSigns.spiritwoodhangingSignItem);
-                        }
                     })
                     .build());
 

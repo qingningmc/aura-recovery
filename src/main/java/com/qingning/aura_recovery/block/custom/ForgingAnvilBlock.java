@@ -292,15 +292,4 @@ public class ForgingAnvilBlock extends BlockWithEntity {
         }
         return ActionResult.PASS;
     }
-
-    @Override
-    public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
-        if (!world.isClient() && world.getBlockEntity(pos) instanceof ForgingAnvilBlockEntity anvil) {
-            ItemStack onAnvil = anvil.getHeldItem();
-            if (!onAnvil.isEmpty()) {
-                ItemScatterer.spawn(world, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, onAnvil);
-            }
-        }
-        return super.onBreak(world, pos, state, player);
-    }
 }

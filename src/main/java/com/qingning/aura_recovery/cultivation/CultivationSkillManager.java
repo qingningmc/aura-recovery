@@ -935,8 +935,25 @@ public final class CultivationSkillManager {
 
     // ==================== 三、服务端每 tick 驱动延迟/持续术法 ====================
 
+    public static void onPlayerDisconnect(UUID playerId) {
+        VAJRA_FIST_UNTIL.remove(playerId);
+        LOTUS_IFRAME_UNTIL.remove(playerId);
+        WATER_SHIELDS.remove(playerId);
+    }
+
     public static void tick(MinecraftServer server) {
         long now = server.getTicks();
+
+        if (now % 200L == 0L) {
+            FROST_HITS.entrySet().removeIf(e -> now > e.getValue().expiresTick());
+            VAJRA_FIST_UNTIL.entrySet().removeIf(e -> now > e.getValue());
+            LOTUS_IFRAME_UNTIL.entrySet().removeIf(e -> now > e.getValue());
+            WATER_SHIELDS.entrySet().removeIf(e -> now > e.getValue().expiresTick());
+            SKILL_COOLDOWNS.entrySet().removeIf(e -> {
+                e.getValue().entrySet().removeIf(cd -> now >= cd.getValue());
+                return e.getValue().isEmpty();
+            });
+        }
 
         // 1. 步步生莲延迟爆炸
         if (!LOTUS_EXPLOSIONS.isEmpty()) {

@@ -134,11 +134,15 @@ public class MedicinalBathTubBlock extends BlockWithEntity {
     public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
         if (!world.isClient()) {
             BlockPos master = masterPos(pos, state);
+            boolean brokenMaster = state.get(PART) == 0;
             for (int p = 0; p < 8; p++) {
                 BlockPos bp = master.add(p & 1, (p >> 2) & 1, (p >> 1) & 1);
                 if (!bp.equals(pos) && world.getBlockState(bp).isOf(ModBlocks.MEDICINAL_BATH_TUB)) {
                     world.setBlockState(bp, Blocks.AIR.getDefaultState(), Block.NOTIFY_ALL | Block.SKIP_DROPS);
                 }
+            }
+            if (!brokenMaster && !player.isCreative()) {
+                dropStack(world, pos, new ItemStack(this));
             }
         }
         return super.onBreak(world, pos, state, player);

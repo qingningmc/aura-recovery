@@ -63,6 +63,10 @@ public class AlchemyFurnaceBlockEntity extends BlockEntity implements NamedScree
     public static final int DREGS_OUTPUT_SLOT = 8;
     public static final int TOTAL_SLOTS = 9;
 
+    private static final int[] TOP_SLOTS = new int[]{0, 1, 2, 3, 4, 5};
+    private static final int[] SIDE_SLOTS = new int[]{FUEL_SLOT};
+    private static final int[] BOTTOM_SLOTS = new int[]{PILL_OUTPUT_SLOT, DREGS_OUTPUT_SLOT};
+
     private final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(TOTAL_SLOTS, ItemStack.EMPTY);
 
     private int burnTime = 0;
@@ -107,6 +111,44 @@ public class AlchemyFurnaceBlockEntity extends BlockEntity implements NamedScree
     @Override
     public DefaultedList<ItemStack> getItems() {
         return this.inventory;
+    }
+
+    @Override
+    public int[] getAvailableSlots(Direction side) {
+        if (side == Direction.DOWN) {
+            return BOTTOM_SLOTS;
+        }
+        return side == Direction.UP ? TOP_SLOTS : SIDE_SLOTS;
+    }
+
+    @Override
+    public boolean isValid(int slot, ItemStack stack) {
+        if (slot >= 0 && slot < HERB_SLOT_COUNT) {
+            return isHerbIngredient(stack) || stack.getItem() instanceof SpiritStoneItem;
+        }
+        if (slot == FUEL_SLOT) {
+            return getFuelBurnTicks(stack) > 0;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean canInsert(int slot, ItemStack stack, @Nullable Direction side) {
+        if (side == Direction.DOWN) {
+            return false;
+        }
+        if (slot == FUEL_SLOT) {
+            return side != Direction.UP && getFuelBurnTicks(stack) > 0;
+        }
+        if (slot >= 0 && slot < HERB_SLOT_COUNT) {
+            return (side == null || side == Direction.UP) && isValid(slot, stack);
+        }
+        return false;
+    }
+
+    @Override
+    public boolean canExtract(int slot, ItemStack stack, Direction side) {
+        return side == Direction.DOWN && (slot == PILL_OUTPUT_SLOT || slot == DREGS_OUTPUT_SLOT);
     }
 
     @Override

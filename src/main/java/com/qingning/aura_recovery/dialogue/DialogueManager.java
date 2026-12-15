@@ -2,12 +2,16 @@ package com.qingning.aura_recovery.dialogue;
 
 import com.qingning.aura_recovery.cultivation.CultivationData;
 import com.qingning.aura_recovery.cultivation.CultivationEvents;
+import com.qingning.aura_recovery.entity.custom.WanderingCultivatorEntity;
 import com.qingning.aura_recovery.network.DialogueOpenPayload;
+import com.qingning.aura_recovery.npc.ArtisanNpcEntity;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
+import net.minecraft.util.math.Box;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -30,6 +34,9 @@ public final class DialogueManager {
         DialogueOpenPayload handle(ServerPlayerEntity player, String choiceId);
     }
 
+    private static final double MAX_NPC_TALK_RANGE = 9.0;
+    private static final double MAX_NPC_TALK_RANGE_SQ = MAX_NPC_TALK_RANGE * MAX_NPC_TALK_RANGE;
+
     private static final Map<String, SpeakerHandler> HANDLERS = new HashMap<>();
 
     private DialogueManager() {
@@ -46,13 +53,6 @@ public final class DialogueManager {
     }
 
     public static void open(ServerPlayerEntity player, String speakerId) {
-        if (RemnantSoulDialogue.SPEAKER_ID.equals(speakerId)) {
-            int soulStage = CultivationData.remnantSoulStage(player);
-            if (soulStage < 2) {
-                handleUnawakenedHKey(player);
-                return;
-            }
-        }
         dispatch(player, speakerId, null);
     }
 
@@ -105,6 +105,19 @@ public final class DialogueManager {
     }
 
     private static void dispatch(ServerPlayerEntity player, String speakerId, String choiceId) {
+        if (player == null || !player.isAlive() || player.isSpectator() || speakerId == null) {
+            return;
+        }
+        if (RemnantSoulDialogue.SPEAKER_ID.equals(speakerId)
+                && CultivationData.remnantSoulStage(player) < 2) {
+            if (choiceId == null) {
+                handleUnawakenedHKey(player);
+            }
+            return;
+        }
+        if (isEntityBackedSpeaker(speakerId) && !hasNearbySpeakerEntity(player, speakerId)) {
+            return;
+        }
         SpeakerHandler handler = HANDLERS.get(speakerId);
         if (handler == null) {
             return;
@@ -113,5 +126,32 @@ public final class DialogueManager {
         if (next != null) {
             ServerPlayNetworking.send(player, next);
         }
+    }
+
+    private static boolean isEntityBackedSpeaker(String speakerId) {
+        return WanderingCultivatorDialogue.SPEAKER_ID.equals(speakerId)
+                || speakerId.startsWith("artisan:");
+    }
+
+    private static boolean hasNearbySpeakerEntity(ServerPlayerEntity player, String speakerId) {
+        ServerWorld world = player.getEntityWorld();
+        Box searchBox = player.getBoundingBox().expand(MAX_NPC_TALK_RANGE);
+        if (WanderingCultivatorDialogue.SPEAKER_ID.equals(speakerId)) {
+            return !world.getEntitiesByClass(
+                    WanderingCultivatorEntity.class,
+                    searchBox,
+                    npc -> npc.isAlive() && npc.squaredDistanceTo(player) <= MAX_NPC_TALK_RANGE_SQ
+            ).isEmpty();
+        }
+        if (speakerId.startsWith("artisan:")) {
+            return !world.getEntitiesByClass(
+                    ArtisanNpcEntity.class,
+                    searchBox,
+                    npc -> npc.isAlive()
+                            && speakerId.equals(npc.getProfile().speakerId())
+                            && npc.squaredDistanceTo(player) <= MAX_NPC_TALK_RANGE_SQ
+            ).isEmpty();
+        }
+        return true;
     }
 }

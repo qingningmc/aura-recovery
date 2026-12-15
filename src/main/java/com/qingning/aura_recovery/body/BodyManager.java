@@ -61,8 +61,17 @@ public final class BodyManager {
         SHATTER_COOLDOWN_UNTIL.clear();
     }
 
+    public static void onPlayerDisconnect(UUID playerId) {
+        LAST_COMBAT_TICK.remove(playerId);
+        LAST_GRIT_XP_TICK.remove(playerId);
+        LAST_SURGE_TICK.remove(playerId);
+    }
+
     public static void tick(MinecraftServer server) {
         long now = server.getTicks();
+        if (now % 200L == 0L && !SHATTER_COOLDOWN_UNTIL.isEmpty()) {
+            SHATTER_COOLDOWN_UNTIL.entrySet().removeIf(e -> now >= e.getValue());
+        }
         if (now % 20 != 0) {
             return;
         }

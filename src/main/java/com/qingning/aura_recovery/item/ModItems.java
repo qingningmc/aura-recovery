@@ -8,7 +8,6 @@ import com.qingning.aura_recovery.cultivation.CultivationTechniques;
 import com.qingning.aura_recovery.cultivation.SpiritElement;
 import com.qingning.aura_recovery.entity.ModBoats;
 import com.qingning.aura_recovery.entity.ModEntities;
-import com.qingning.aura_recovery.entity.ModSigns;
 import com.qingning.aura_recovery.item.custom.CrackedJadePendantItem;
 import com.qingning.aura_recovery.item.custom.CultivationPillItem;
 import com.qingning.aura_recovery.item.custom.FlyingSwordItem;
@@ -35,9 +34,6 @@ import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.util.Identifier;
 
 import java.util.function.Function;
-
-import static com.qingning.aura_recovery.entity.ModSigns.*;
-import static com.qingning.aura_recovery.entity.ModSigns.spiritwoodhangingSignItem;
 
 public class ModItems {
 
@@ -200,17 +196,6 @@ public class ModItems {
 
     public static final Item SPIRIT_WOOD_CHEST_BOAT = TerraformBoatItemHelper.registerBoatItem(ModBoats.SPIRIT_WOOD_CHEST_BOATS_ID, true, true);
 
-    // ---- 修仙 NPC 刷怪蛋 ----
-    public static final Item WANDERING_CULTIVATOR_SPAWN_EGG = registerItems("wandering_cultivator_spawn_egg",
-            SpawnEggItem::new, new Item.Settings().spawnEgg(ModEntities.WANDERING_CULTIVATOR));
-
-
-//    public static final Item SPIRIT_WOOD_SIGN = Registry.register(Registries.ITEM,Identifier.of(Aura_Recovery.MOD_ID, "spirit_wood_sign"),new SignItem(spiritwoodsign, spiritwoodwallSign, new Item.Settings().maxCount(16).registryKey(RegistryKey.of(RegistryKeys.ITEM, SPIRIT_WOOD_SIGN_ID)).useBlockPrefixedTranslationKey()));
-//
-//    public static final Item SPIRIT_WOOD_HANGING_SIGN =  Registry.register(Registries.ITEM,Identifier.of(Aura_Recovery.MOD_ID, "spirit_wood_hanging_sign"),new HangingSignItem(spiritwoodhangingSign,spiritwoodwallHangingSign,new Item.Settings().maxCount(16).registryKey(RegistryKey.of(RegistryKeys.ITEM, SPIRIT_WOOD_HANGING_SIGN_ID)).useBlockPrefixedTranslationKey()));
-
-
-
 
     /** 寻脉罗盘：感应并定位最近的九锁封脉古洞。 */
     public static final Item VEIN_COMPASS = registerItems("vein_compass",
@@ -344,8 +329,6 @@ public class ModItems {
             SpawnEggItem::new, new Item.Settings().spawnEgg(ModEntities.KOI_FISH));
     public static final Item ROCK_LIZARD_SPAWN_EGG = registerItems("rock_lizard_spawn_egg",
             SpawnEggItem::new, new Item.Settings().spawnEgg(ModEntities.ROCK_LIZARD));
-    public static final Item ARTISAN_NPC_SPAWN_EGG = registerItems("artisan_npc_spawn_egg",
-            SpawnEggItem::new, new Item.Settings().spawnEgg(ModEntities.ARTISAN_NPC));
 
     private static Item registerPill(String name, PillType type) {
         return registerItems(name, s -> new CultivationPillItem(s, type),

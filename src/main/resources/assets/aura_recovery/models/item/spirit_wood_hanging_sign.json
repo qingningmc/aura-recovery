@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "aura_recovery:item/spirit_wood_hanging_sign"
-  }
-}

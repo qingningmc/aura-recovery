@@ -8,7 +8,7 @@ import com.qingning.aura_recovery.cultivation.SpiritElement;
 import com.qingning.aura_recovery.cultivation.SpiritRootGrade;
 import com.qingning.aura_recovery.cultivation.TribulationManager;
 import com.qingning.aura_recovery.cultivation.WorldAuraManager;
-import com.qingning.aura_recovery.datagen.AuraRecoveryAttributes;
+import com.qingning.aura_recovery.registry.AuraRecoveryAttributes;
 import com.qingning.aura_recovery.item.ModItems;
 import com.qingning.aura_recovery.item.custom.SpiritStoneItem;
 import com.qingning.aura_recovery.network.DialogueOpenPayload;
@@ -52,6 +52,9 @@ public final class RemnantSoulDialogue {
     }
 
     public static DialogueOpenPayload handle(ServerPlayerEntity player, String choiceId) {
+        if (CultivationData.remnantSoulStage(player) < 2) {
+            return null;
+        }
         if (choiceId == null || "root".equals(choiceId)) {
             return buildNode(player, greetingText(player), mainOptions(player));
         }

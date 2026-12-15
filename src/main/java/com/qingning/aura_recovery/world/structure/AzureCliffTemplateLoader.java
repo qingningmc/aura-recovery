@@ -9,6 +9,7 @@ import net.minecraft.structure.StructureTemplate;
 import net.minecraft.structure.StructureTemplateManager;
 import net.minecraft.util.BlockRotation;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.BlockBox;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3i;
 import net.minecraft.util.math.random.Random;
@@ -101,7 +102,6 @@ public final class AzureCliffTemplateLoader {
         // 3. 跟随地形自动确定最贴地的锚点高度
         int avgY = Math.round(sumY / (float) count);
         int anchorY = Math.min(avgY, minY + 2);
-        BlockPos origin = new BlockPos(cx - size.getX() / 2, anchorY - 1, cz - size.getZ() / 2);
 
         // 4. 防卡地里/防切割山体预检：采样模板主体上半身空间，若实心方块占比过高（>25%）则放弃放置
         int checkTop = Math.min(size.getY(), 8);
@@ -127,18 +127,28 @@ public final class AzureCliffTemplateLoader {
                 .setRotation(rotation)
                 .setIgnoreEntities(false);
 
+        // 计算旋转后的真实包围盒，反推使旋转后包围盒中心严格对齐 (cx, anchorY - 1, cz) 的实际放置原点
+        BlockPos tempOrigin = new BlockPos(cx, anchorY - 1, cz);
+        BlockBox tempBox = template.calculateBoundingBox(placement, tempOrigin);
+        int boxCenterX = Math.floorDiv(tempBox.getMinX() + tempBox.getMaxX(), 2);
+        int boxCenterZ = Math.floorDiv(tempBox.getMinZ() + tempBox.getMaxZ(), 2);
+        BlockPos origin = new BlockPos(
+                tempOrigin.getX() + (cx - boxCenterX),
+                anchorY - 1,
+                tempOrigin.getZ() + (cz - boxCenterZ)
+        );
+        BlockBox box = template.calculateBoundingBox(placement, origin);
+
         boolean placed = template.place(world, origin, origin, placement, random, Block.NOTIFY_LISTENERS);
         if (!placed) {
             return false;
         }
 
-        // 5. 底部悬空自动向下补齐自然山体岩石基座（扫描最底两层，防止底层留空导致漏补）
-        int minX = origin.getX();
-        int minZ = origin.getZ();
-        int baseY = origin.getY();
-        for (int dx = 0; dx < size.getX(); dx++) {
-            for (int dz = 0; dz < size.getZ(); dz++) {
-                BlockPos foot0 = new BlockPos(minX + dx, baseY, minZ + dz);
+        // 5. 底部悬空自动向下补齐自然山体岩石基座（遍历旋转后的真实包围盒底面两层，防止偏离漏补）
+        int baseY = box.getMinY();
+        for (int bx = box.getMinX(); bx <= box.getMaxX(); bx++) {
+            for (int bz = box.getMinZ(); bz <= box.getMaxZ(); bz++) {
+                BlockPos foot0 = new BlockPos(bx, baseY, bz);
                 BlockPos foot1 = foot0.up();
                 boolean hasFoot = world.getBlockState(foot0).isSolidBlock(world, foot0)
                         || world.getBlockState(foot1).isSolidBlock(world, foot1);

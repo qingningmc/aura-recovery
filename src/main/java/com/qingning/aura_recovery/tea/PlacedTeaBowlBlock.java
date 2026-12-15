@@ -105,6 +105,7 @@ public class PlacedTeaBowlBlock extends BlockWithEntity {
         if (player.isSneaking() && world instanceof ServerWorld sw && player instanceof ServerPlayerEntity sp) {
             // 潜行右键：伏案品茗并返还空建盏
             WhiskedTeaBowlItem.applyTeaDrinkEffects(sw, sp, data);
+            be.suppressDropOnReplace();
             world.removeBlock(pos, false);
             if (!player.isCreative()) {
                 ItemStack empty = new ItemStack(data.bowlStyle().emptyBowlItem());
@@ -117,6 +118,7 @@ public class PlacedTeaBowlBlock extends BlockWithEntity {
 
         // 普通右键：完整拾回点茶盏（保留自由手绘茶百戏）
         ItemStack stack = WhiskedTeaBowlItem.createStack(data);
+        be.suppressDropOnReplace();
         world.removeBlock(pos, false);
         world.playSound(null, pos, SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.PLAYERS, 0.55F, 1.25F);
         if (!player.getInventory().insertStack(stack)) {
@@ -127,10 +129,9 @@ public class PlacedTeaBowlBlock extends BlockWithEntity {
 
     @Override
     public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
-        if (!world.isClient() && !player.isCreative()
+        if (!world.isClient() && player.isCreative()
                 && world.getBlockEntity(pos) instanceof PlacedTeaBowlBlockEntity be) {
-            ItemStack drop = WhiskedTeaBowlItem.createStack(be.getTeaData());
-            world.spawnEntity(new ItemEntity(world, pos.getX() + 0.5, pos.getY() + 0.25, pos.getZ() + 0.5, drop));
+            be.suppressDropOnReplace();
         }
         return super.onBreak(world, pos, state, player);
     }

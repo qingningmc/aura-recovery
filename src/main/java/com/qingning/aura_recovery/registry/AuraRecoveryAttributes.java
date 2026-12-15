@@ -1,4 +1,4 @@
-package com.qingning.aura_recovery.datagen;
+package com.qingning.aura_recovery.registry;
 
 import net.minecraft.entity.attribute.ClampedEntityAttribute;
 import net.minecraft.entity.attribute.EntityAttribute;

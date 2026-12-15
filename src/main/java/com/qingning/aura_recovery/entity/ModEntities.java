@@ -157,18 +157,6 @@ public final class ModEntities {
         SpawnRestriction.register(ROCK_LIZARD, SpawnLocationTypes.ON_GROUND, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
                 (type, world, reason, pos, random) -> world.getBaseLightLevel(pos, 0) > 6);
 
-        // 在桃花源、平原、森林与山地草甸稀有生成云游修士，方便探索时偶遇
-        BiomeModifications.addSpawn(
-                BiomeSelectors.includeByKey(
-                        ModBiomes.TAO_YUAN,
-                        BiomeKeys.PLAINS,
-                        BiomeKeys.FOREST,
-                        BiomeKeys.BIRCH_FOREST,
-                        BiomeKeys.MEADOW),
-                SpawnGroup.CREATURE,
-                WANDERING_CULTIVATOR,
-                3, 1, 1);
-
         // 九州常规山野生灵分布（紧扣对应群系风貌）
         BiomeModifications.addSpawn(
                 BiomeSelectors.includeByKey(ModBiomes.YUNMENG_MIST_MARSH, ModBiomes.TAO_YUAN, ModBiomes.MISTY_BAMBOO_WOODS),

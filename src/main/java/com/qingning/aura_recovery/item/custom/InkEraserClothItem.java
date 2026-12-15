@@ -198,18 +198,8 @@ public class InkEraserClothItem extends Item {
     }
 
     private static void wipeWholeTile(World world, BlockPos pos, PlayerEntity player) {
-        if (world.getBlockEntity(pos) instanceof ArrayInkBlockEntity ink) {
-            SpiritElement node = ink.getNodeElement();
-            if (node != null && !player.isCreative()) {
-                ItemStack drop = ArrayInkBlockEntity.spiritStoneStackFor(node);
-                if (!drop.isEmpty()) {
-                    ItemScatterer.spawn(world, pos.getX() + 0.5, pos.getY() + 0.25, pos.getZ() + 0.5, drop);
-                }
-            }
-            BlockPos corePos = ink.getLinkedCorePos();
-            if (corePos != null && world.getBlockEntity(corePos) instanceof ArrayCoreBlockEntity core) {
-                core.onInkBroken(world, pos);
-            }
+        if (player.isCreative() && world.getBlockEntity(pos) instanceof ArrayInkBlockEntity ink) {
+            ink.clearNodeStoneSilently();
         }
         world.removeBlock(pos, false);
     }

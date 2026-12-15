@@ -5,7 +5,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.qingning.aura_recovery.block.ModBlocks;
 import com.qingning.aura_recovery.block.custom.PeachBlossomClusterBlock;
-import com.qingning.aura_recovery.datagen.AuraRecoveryTreeDecoratorProvider;
+import com.qingning.aura_recovery.registry.AuraRecoveryTreeDecoratorProvider;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.util.dynamic.Codecs;
 import net.minecraft.util.math.BlockBox;

@@ -3,6 +3,8 @@ package com.qingning.aura_recovery.artifact;
 import com.qingning.aura_recovery.alchemy.ModDataComponents;
 import com.qingning.aura_recovery.alchemy.PillGrade;
 import com.qingning.aura_recovery.block.ModBlocks;
+import com.qingning.aura_recovery.block.custom.TabletopOrnamentBlock;
+import com.qingning.aura_recovery.block.custom.TabletopOrnamentType;
 import com.qingning.aura_recovery.block.entity.custom.ForgingAnvilBlockEntity;
 import com.qingning.aura_recovery.block.entity.custom.GuqinBlockEntity;
 import com.qingning.aura_recovery.cultivation.CultivationData;
@@ -11,7 +13,7 @@ import com.qingning.aura_recovery.cultivation.CultivationStage;
 import com.qingning.aura_recovery.cultivation.SpiritElement;
 import com.qingning.aura_recovery.cultivation.SpiritStoneData;
 import com.qingning.aura_recovery.cultivation.SpiritStoneSize;
-import com.qingning.aura_recovery.datagen.AuraRecoveryAttributes;
+import com.qingning.aura_recovery.registry.AuraRecoveryAttributes;
 import com.qingning.aura_recovery.item.ModItems;
 import com.qingning.aura_recovery.item.custom.GuqinItem;
 import com.qingning.aura_recovery.item.custom.MusicalArtifactItem;
@@ -70,9 +72,23 @@ public final class ArtisanManager {
     private static final int NAME_MODE_ANVIL = 1;
     private static final int NAME_MODE_PLACED_GUQIN = 2;
 
+    private static final long NOTE_RATE_WINDOW_MS = 1000L;
+    private static final int NOTE_RATE_MAX_PER_WINDOW = 10;
+
     private static final Map<UUID, Long> LAST_RESONANCE_TICK = new ConcurrentHashMap<>();
     private static final Map<UUID, InstrumentHarmonyTheory.GaugeState> SERVER_GAUGES = new ConcurrentHashMap<>();
     private static final Map<UUID, PendingNameToken> PENDING_NAMES = new ConcurrentHashMap<>();
+    private static final Map<UUID, NoteRateWindow> NOTE_RATE_WINDOWS = new ConcurrentHashMap<>();
+
+    private static final class NoteRateWindow {
+        long windowStartMs;
+        int count;
+
+        NoteRateWindow(long windowStartMs) {
+            this.windowStartMs = windowStartMs;
+            this.count = 0;
+        }
+    }
 
     private record PendingNameToken(
             int mode,
@@ -89,6 +105,7 @@ public final class ArtisanManager {
         LAST_RESONANCE_TICK.clear();
         SERVER_GAUGES.clear();
         PENDING_NAMES.clear();
+        NOTE_RATE_WINDOWS.clear();
     }
 
     /** 当重要法宝（炼器四兵或百工三雅器）初次炼成时，弹出可选赐名轻界面。 */
@@ -263,6 +280,9 @@ public final class ArtisanManager {
     }
 
     public static void handleCraft(ServerPlayerEntity player, CraftArtisanArtifactPayload payload) {
+        if (!player.isAlive() || player.isSpectator() || !isNearArtisanDesk(player)) {
+            return;
+        }
         ArtisanRecipeType recipe = ArtisanRecipeType.byId(payload.recipeId());
         int score = Math.clamp(payload.score(), 0, 100);
         String reqEl = payload.elementId() == null ? "" : payload.elementId();
@@ -375,6 +395,12 @@ public final class ArtisanManager {
     }
 
     public static void handlePlayNote(ServerPlayerEntity player, PlayInstrumentNotePayload payload) {
+        if (!player.isAlive() || player.isSpectator()) {
+            return;
+        }
+        if (!allowPlayNotePacket(player.getUuid(), Util.getMeasuringTimeMs())) {
+            return;
+        }
         ServerWorld sw = player.getEntityWorld();
         if (payload.action() == 4) {
             PlayerArtifactPoseManager.broadcastPose(sw, player, ArtifactPoseType.NONE, 0);
@@ -415,7 +441,7 @@ public final class ArtisanManager {
             } else if (held.getItem() instanceof GuqinItem) {
                 isFlute = false;
                 data = GuqinItem.getData(held);
-            } else if (payload.action() != 3) {
+            } else {
                 return;
             }
         }
@@ -569,6 +595,40 @@ public final class ArtisanManager {
         entity.removeStatusEffect(StatusEffects.WEAKNESS);
         entity.removeStatusEffect(StatusEffects.NAUSEA);
         entity.removeStatusEffect(StatusEffects.DARKNESS);
+    }
+
+    private static boolean allowPlayNotePacket(UUID playerId, long nowMs) {
+        NoteRateWindow window = NOTE_RATE_WINDOWS.computeIfAbsent(playerId, k -> new NoteRateWindow(nowMs));
+        if (nowMs - window.windowStartMs >= NOTE_RATE_WINDOW_MS) {
+            window.windowStartMs = nowMs;
+            window.count = 1;
+            return true;
+        }
+        if (window.count >= NOTE_RATE_MAX_PER_WINDOW) {
+            return false;
+        }
+        window.count++;
+        return true;
+    }
+
+    private static boolean isNearArtisanDesk(ServerPlayerEntity player) {
+        ServerWorld world = player.getEntityWorld();
+        BlockPos center = player.getBlockPos();
+        for (int dx = -8; dx <= 8; dx++) {
+            for (int dy = -4; dy <= 4; dy++) {
+                for (int dz = -8; dz <= 8; dz++) {
+                    if (dx * dx + dy * dy + dz * dz > 64) {
+                        continue;
+                    }
+                    net.minecraft.block.BlockState st = world.getBlockState(center.add(dx, dy, dz));
+                    if (st.isOf(ModBlocks.TABLETOP_ORNAMENTS)
+                            && TabletopOrnamentBlock.hasOrnament(st, TabletopOrnamentType.CARVING_KIT)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     private static boolean isSpiritWoodMaterial(ItemStack s) {

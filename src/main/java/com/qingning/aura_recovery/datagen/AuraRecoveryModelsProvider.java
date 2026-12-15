@@ -2,7 +2,6 @@ package com.qingning.aura_recovery.datagen;
 
 import com.qingning.aura_recovery.block.ModBlockFamilies;
 import com.qingning.aura_recovery.block.ModBlocks;
-import com.qingning.aura_recovery.entity.ModSigns;
 import com.qingning.aura_recovery.item.ModItems;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;

@@ -69,20 +69,17 @@ public class ArrayInkBlock extends BlockWithEntity {
                                          PlayerEntity player, Hand hand, BlockHitResult hit) {
         if (stack.getItem() instanceof SpiritStoneItem) {
             if (!world.isClient() && world.getBlockEntity(pos) instanceof ArrayInkBlockEntity ink) {
-                SpiritElement el = SpiritStoneItem.getData(stack).dominantElement();
-                if (el == null) {
-                    el = SpiritElement.WOOD;
+                ItemStack prevStack = ink.getNodeStone().copy();
+                if (!prevStack.isEmpty() && !player.isCreative()) {
+                    ItemScatterer.spawn(world, pos.getX() + 0.5, pos.getY() + 0.25, pos.getZ() + 0.5, prevStack);
                 }
-                SpiritElement prev = ink.getNodeElement();
-                if (prev != null) {
-                    ItemStack prevStack = ArrayInkBlockEntity.spiritStoneStackFor(prev);
-                    if (!prevStack.isEmpty() && !player.isCreative()) {
-                        ItemScatterer.spawn(world, pos.getX() + 0.5, pos.getY() + 0.25, pos.getZ() + 0.5, prevStack);
-                    }
-                }
-                ink.setNodeElement(el);
+                ink.setNodeStone(stack.copyWithCount(1));
                 if (!player.isCreative()) {
                     stack.decrement(1);
+                }
+                SpiritElement el = ink.getNodeElement();
+                if (el == null) {
+                    el = SpiritElement.WOOD;
                 }
                 world.playSound(null, pos, SoundEvents.BLOCK_AMETHYST_BLOCK_PLACE, SoundCategory.BLOCKS, 0.7F, 1.3F);
                 player.sendMessage(Text.translatable("formation.aura_recovery.node_placed",
@@ -96,10 +93,8 @@ public class ArrayInkBlock extends BlockWithEntity {
     @Override
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
         if (player.isSneaking() && !world.isClient() && world.getBlockEntity(pos) instanceof ArrayInkBlockEntity ink) {
-            SpiritElement prev = ink.getNodeElement();
-            if (prev != null) {
-                ItemStack prevStack = ArrayInkBlockEntity.spiritStoneStackFor(prev);
-                ink.setNodeElement(null);
+            if (ink.hasNodeStone()) {
+                ItemStack prevStack = ink.takeNodeStone();
                 if (!prevStack.isEmpty() && !player.isCreative()) {
                     ItemScatterer.spawn(world, pos.getX() + 0.5, pos.getY() + 0.25, pos.getZ() + 0.5, prevStack);
                 }
@@ -112,18 +107,9 @@ public class ArrayInkBlock extends BlockWithEntity {
 
     @Override
     public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
-        if (!world.isClient() && world.getBlockEntity(pos) instanceof ArrayInkBlockEntity ink) {
-            SpiritElement node = ink.getNodeElement();
-            if (node != null && !player.isCreative()) {
-                ItemStack drop = ArrayInkBlockEntity.spiritStoneStackFor(node);
-                if (!drop.isEmpty()) {
-                    ItemScatterer.spawn(world, pos.getX() + 0.5, pos.getY() + 0.25, pos.getZ() + 0.5, drop);
-                }
-            }
-            BlockPos corePos = ink.getLinkedCorePos();
-            if (corePos != null && world.getBlockEntity(corePos) instanceof ArrayCoreBlockEntity core) {
-                core.onInkBroken(world, pos);
-            }
+        if (!world.isClient() && player.isCreative()
+                && world.getBlockEntity(pos) instanceof ArrayInkBlockEntity ink) {
+            ink.clearNodeStoneSilently();
         }
         return super.onBreak(world, pos, state, player);
     }

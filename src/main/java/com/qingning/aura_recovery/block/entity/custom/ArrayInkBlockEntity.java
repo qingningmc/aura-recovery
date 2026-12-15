@@ -9,6 +9,7 @@ import com.qingning.aura_recovery.item.custom.SpiritStoneItem;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.inventory.Inventories;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.listener.ClientPlayPacketListener;
@@ -17,6 +18,8 @@ import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.storage.ReadView;
 import net.minecraft.storage.WriteView;
+import net.minecraft.util.ItemScatterer;
+import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.util.math.BlockPos;
 import org.jspecify.annotations.Nullable;
 
@@ -36,6 +39,7 @@ public class ArrayInkBlockEntity extends BlockEntity {
     private int inkColor = DEFAULT_INK_COLOR;
     private boolean active = false;
     private String nodeElementId = "";
+    private final DefaultedList<ItemStack> nodeStoneSlot = DefaultedList.ofSize(1, ItemStack.EMPTY);
     private @Nullable BlockPos linkedCorePos = null;
 
     public ArrayInkBlockEntity(BlockPos pos, BlockState state) {
@@ -71,8 +75,59 @@ public class ArrayInkBlockEntity extends BlockEntity {
     }
 
     public void setNodeElement(@Nullable SpiritElement element) {
-        this.nodeElementId = element == null ? "" : element.id();
+        setNodeStone(element == null ? ItemStack.EMPTY : spiritStoneStackFor(element));
+    }
+
+    public ItemStack getNodeStone() {
+        return this.nodeStoneSlot.get(0);
+    }
+
+    public boolean hasNodeStone() {
+        return !this.nodeStoneSlot.get(0).isEmpty();
+    }
+
+    public void setNodeStone(@Nullable ItemStack stack) {
+        if (stack == null || stack.isEmpty()) {
+            this.nodeStoneSlot.set(0, ItemStack.EMPTY);
+            this.nodeElementId = "";
+        } else {
+            ItemStack single = stack.copyWithCount(1);
+            this.nodeStoneSlot.set(0, single);
+            SpiritElement el = SpiritStoneItem.getData(single).dominantElement();
+            this.nodeElementId = (el == null ? SpiritElement.WOOD : el).id();
+        }
         sync();
+    }
+
+    public ItemStack takeNodeStone() {
+        ItemStack taken = this.nodeStoneSlot.get(0).copy();
+        this.nodeStoneSlot.set(0, ItemStack.EMPTY);
+        this.nodeElementId = "";
+        sync();
+        return taken;
+    }
+
+    public void clearNodeStoneSilently() {
+        this.nodeStoneSlot.set(0, ItemStack.EMPTY);
+        this.nodeElementId = "";
+    }
+
+    @Override
+    public void onBlockReplaced(BlockPos pos, BlockState oldState) {
+        super.onBlockReplaced(pos, oldState);
+        if (this.world != null && !this.world.isClient()) {
+            ItemStack drop = this.nodeStoneSlot.get(0);
+            if (!drop.isEmpty()) {
+                this.nodeStoneSlot.set(0, ItemStack.EMPTY);
+                this.nodeElementId = "";
+                ItemScatterer.spawn(this.world, pos.getX() + 0.5, pos.getY() + 0.25, pos.getZ() + 0.5, drop);
+            }
+            BlockPos corePos = this.linkedCorePos;
+            this.linkedCorePos = null;
+            if (corePos != null && this.world.getBlockEntity(corePos) instanceof ArrayCoreBlockEntity core) {
+                core.onInkBroken(this.world, pos);
+            }
+        }
     }
 
     public @Nullable BlockPos getLinkedCorePos() {
@@ -189,6 +244,18 @@ public class ArrayInkBlockEntity extends BlockEntity {
         this.inkColor = view.getInt("InkColor", DEFAULT_INK_COLOR);
         this.active = view.getBoolean("Active", false);
         this.nodeElementId = view.getString("NodeElement", "");
+        this.nodeStoneSlot.clear();
+        Inventories.readData(view, this.nodeStoneSlot);
+        if (this.nodeStoneSlot.get(0).isEmpty() && !this.nodeElementId.isEmpty()) {
+            // 兼容旧存档：仅有 NodeElement 字段时回退构造对应属性标准灵石
+            SpiritElement legacy = getNodeElement();
+            if (legacy != null) {
+                this.nodeStoneSlot.set(0, spiritStoneStackFor(legacy));
+            }
+        } else if (!this.nodeStoneSlot.get(0).isEmpty() && this.nodeElementId.isEmpty()) {
+            SpiritElement el = SpiritStoneItem.getData(this.nodeStoneSlot.get(0)).dominantElement();
+            this.nodeElementId = (el == null ? SpiritElement.WOOD : el).id();
+        }
         if (view.getBoolean("HasCore", false)) {
             this.linkedCorePos = new BlockPos(
                     view.getInt("CoreX", 0),
@@ -209,6 +276,7 @@ public class ArrayInkBlockEntity extends BlockEntity {
         view.putInt("InkColor", this.inkColor);
         view.putBoolean("Active", this.active);
         view.putString("NodeElement", this.nodeElementId);
+        Inventories.writeData(view, this.nodeStoneSlot);
         if (this.linkedCorePos != null) {
             view.putBoolean("HasCore", true);
             view.putInt("CoreX", this.linkedCorePos.getX());

@@ -3,9 +3,11 @@ package com.qingning.aura_recovery.block.entity.custom;
 import com.qingning.aura_recovery.alchemy.PillGrade;
 import com.qingning.aura_recovery.artifact.ArtifactData;
 import com.qingning.aura_recovery.block.entity.ModBlockEntities;
+import com.qingning.aura_recovery.item.custom.GuqinItem;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.listener.ClientPlayPacketListener;
 import net.minecraft.network.packet.Packet;
@@ -13,6 +15,7 @@ import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.storage.ReadView;
 import net.minecraft.storage.WriteView;
+import net.minecraft.util.ItemScatterer;
 import net.minecraft.util.math.BlockPos;
 import org.jspecify.annotations.Nullable;
 
@@ -23,6 +26,7 @@ public class GuqinBlockEntity extends BlockEntity {
 
     private ArtifactData artifactData = ArtifactData.DEFAULT;
     private String customName = "";
+    private boolean suppressDropOnReplace = false;
 
     public GuqinBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.GUQIN, pos, state);
@@ -40,6 +44,20 @@ public class GuqinBlockEntity extends BlockEntity {
         this.artifactData = data == null ? ArtifactData.DEFAULT : data;
         this.customName = name == null ? "" : name;
         sync();
+    }
+
+    public void suppressDropOnReplace() {
+        this.suppressDropOnReplace = true;
+    }
+
+    @Override
+    public void onBlockReplaced(BlockPos pos, BlockState oldState) {
+        super.onBlockReplaced(pos, oldState);
+        if (!this.suppressDropOnReplace && this.world != null && !this.world.isClient()) {
+            this.suppressDropOnReplace = true;
+            ItemStack drop = GuqinItem.createStackWithCustomName(this.artifactData, this.customName);
+            ItemScatterer.spawn(this.world, pos.getX() + 0.5, pos.getY() + 0.25, pos.getZ() + 0.5, drop);
+        }
     }
 
     public void sync() {

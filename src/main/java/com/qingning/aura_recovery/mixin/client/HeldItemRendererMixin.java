@@ -110,7 +110,8 @@ public abstract class HeldItemRendererMixin {
             float progress = pose != ArtifactPoseType.NONE ? MathHelper.clamp(elapsedSec / dur, 0.0F, 1.0F) : 0.0F;
 
             if (pose != ArtifactPoseType.NONE) {
-                PlayerArtifactPoseManager.ExternalFirstPersonHook extHook = PlayerArtifactPoseManager.getExternalFirstPersonHook();
+                com.qingning.aura_recovery.artifact.client.ArtifactFirstPersonHookRegistry.ExternalFirstPersonHook extHook =
+                        com.qingning.aura_recovery.artifact.client.ArtifactFirstPersonHookRegistry.getExternalFirstPersonHook();
                 if (extHook != null) {
                     matrices.push();
                     boolean handled = extHook.applyCustomFirstPerson(player, hand, item, pose, progress, matrices);

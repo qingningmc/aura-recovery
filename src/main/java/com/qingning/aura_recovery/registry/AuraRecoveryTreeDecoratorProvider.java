@@ -1,4 +1,4 @@
-package com.qingning.aura_recovery.datagen;
+package com.qingning.aura_recovery.registry;
 
 import com.qingning.aura_recovery.Aura_Recovery;
 import com.qingning.aura_recovery.world.tree.oriental.LightningStruckTreeDecorator;

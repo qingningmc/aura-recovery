@@ -5,6 +5,13 @@
       "bonus_rolls": 0.0,
       "conditions": [
         {
+          "block": "aura_recovery:medicinal_bath_tub",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "part": "0"
+          }
+        },
+        {
           "condition": "minecraft:survives_explosion"
         }
       ],

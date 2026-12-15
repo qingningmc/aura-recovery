@@ -6,6 +6,7 @@ import com.qingning.aura_recovery.cultivation.SpiritElement;
 import com.qingning.aura_recovery.item.custom.FlyingSwordItem;
 import com.qingning.aura_recovery.network.SwordFlightSyncPayload;
 import com.qingning.aura_recovery.network.ToggleSwordFlightPayload;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -54,10 +55,23 @@ public final class SwordFlightManager {
         });
 
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
-            UUID id = handler.player.getUuid();
-            FLYING_PLAYERS.remove(id);
-            QI_TICK_COUNTERS.remove(id);
+            stopFlight(handler.player, false, null);
+            QI_TICK_COUNTERS.remove(handler.player.getUuid());
         });
+
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+            for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
+                if (FLYING_PLAYERS.contains(player.getUuid())) {
+                    stopFlight(player, false, null);
+                }
+            }
+            FLYING_PLAYERS.clear();
+            QI_TICK_COUNTERS.clear();
+        });
+    }
+
+    public static boolean isFlying(UUID playerId) {
+        return FLYING_PLAYERS.contains(playerId);
     }
 
     public static void setClientFlying(int entityId, boolean flying) {

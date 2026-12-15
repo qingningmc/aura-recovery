@@ -681,7 +681,9 @@ public class CompendiumScreen extends Screen {
         int rpX = bx + SPREAD_W / 2 + 16;
         int rpW = 178;
         int contentBottomY = node.relatedNodeIds().isEmpty() ? (by + SPREAD_H - 22) : (by + SPREAD_H - 54);
-        String guideHeader = seeking ? "修行要诀" : "百工要诀";
+        String guideHeader = Text.translatable(seeking
+                ? "screen.aura_recovery.compendium.guide_header_seeking"
+                : "screen.aura_recovery.compendium.guide_header_crafts").getString();
         this.lastGuideW = 0;
         this.lastGuideH = 0;
         this.guideMaxScrollLines = 0;
@@ -731,7 +733,7 @@ public class CompendiumScreen extends Screen {
                 int diagTopY = by + 38;
                 if (node.hasQuest()) {
                     String qStrip = questDone
-                            ? "✔ 探索已完成 · 点右上「" + guideHeader + "」看详注"
+                            ? Text.translatable("screen.aura_recovery.compendium.quest_done_diagram_hint", guideHeader).getString()
                             : "◈ " + Text.translatable(node.questKey()).getString();
                     String trimmedStrip = this.textRenderer.trimToWidth(qStrip, rpW - 10);
                     int stripBg = questDone ? 0xD8E2ECE4 : 0xDCEFE3C8;

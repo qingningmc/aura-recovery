@@ -27,6 +27,9 @@ public final class CompendiumTranslations {
         // ---- 界面通用文案 ----
         b.add("screen.aura_recovery.compendium.quest_active", "◈ 当前探索目标");
         b.add("screen.aura_recovery.compendium.quest_completed", "✔ 探索已完成 · 后续已落笔");
+        b.add("screen.aura_recovery.compendium.guide_header_seeking", "修行要诀");
+        b.add("screen.aura_recovery.compendium.guide_header_crafts", "百工要诀");
+        b.add("screen.aura_recovery.compendium.quest_done_diagram_hint", "✔ 探索已完成 · 点右上「%s」看详注");
         b.add("screen.aura_recovery.compendium.seeking_title", "《寻仙复道》· 求道手记");
         b.add("screen.aura_recovery.compendium.crafts_title", "《仙工开物》· 百工笔札");
         b.add("screen.aura_recovery.compendium.btn_reveal_all", "全卷预览");
@@ -689,6 +692,9 @@ public final class CompendiumTranslations {
 
         b.add("screen.aura_recovery.compendium.quest_active", "◈ Active Objective");
         b.add("screen.aura_recovery.compendium.quest_completed", "✔ Completed · Entry Updated");
+        b.add("screen.aura_recovery.compendium.guide_header_seeking", "Cultivation Notes");
+        b.add("screen.aura_recovery.compendium.guide_header_crafts", "Artisan Notes");
+        b.add("screen.aura_recovery.compendium.quest_done_diagram_hint", "✔ Completed · Click \"%s\" above for notes");
         b.add("screen.aura_recovery.compendium.seeking_title", "Seeking Immortality · Journal");
         b.add("screen.aura_recovery.compendium.crafts_title", "Jiuzhou Crafts · Artisan Notes");
         b.add("screen.aura_recovery.compendium.btn_reveal_all", "Reveal All");
@@ -859,7 +865,7 @@ public final class CompendiumTranslations {
                 {"craft_vase_luminous", "Luminous Botanicals", "Glowing blossoms", "§o\"Place a Night-Glow Lotus, Ghost-Lamp Mushroom, or Snow Lotus in a vase to illuminate your study.\"§r"},
                 {"craft_artisan_instruments", "Guqin, Flute & Fan", "Craft musical artifacts", "§o\"Tune strings, bore flute holes, or paint a folding fan at the Carving Kit.\"§r", "Play melodies for healing harmony or sonic blades."},
                 {"craft_table_ornaments", "Four-Quadrant Desk Decor", "Decorate Wooden Tables", "§o\"Place up to four ornaments per table and rotate each to taste.\"§r", "Combine with placed tea bowls, vases, and incense burners."},
-                {"craft_jiuzhou_scenic", "Courtyard Scenic Pieces", "Jiuzhou courtyard decor", "§o\"Bamboo Shishi-Odoshi, Frost Ice Lanterns, Mist-Dispelling Lanterns, and Eave Wind Chimes bring every garden alive.\"§r"},
+                {"craft_jiuzhou_scenic", "Courtyard Scenic Pieces", "Jiuzhou courtyard decor", "§o\"Channel a clear stream into a bamboo shishi-odoshi, hang wind chimes beneath the eaves, and set frost and mist-dispelling lanterns by the gate.\"§r", "· Bamboo Shishi-Odoshi: tilts and clacks rhythmically near water;\n· Frost Ice Lantern: soothing chill, right-click to chime;\n· Mist-Dispelling Lantern: gently clears gloom and fog;\n· Eave Wind Chime: sings softly in the breeze."},
                 {"craft_brewing_jar", "Brewing Jar", "Ferment fine wines", "§o\"Fill with spring water, add peaches or herbs, seal with red silk, and age in a cool cellar!\"§r", "Craft or kiln-fire from Clay + Cangming Iron Sand."},
                 {"craft_wine_gourd", "Spirit Wine Gourd", "Fill from Brewing Jar", "§o\"Holds eight sips on the road—watch out for tipsiness after four quick swigs!\"§r", "Great companion for Sword and Body cultivators."},
                 {"craft_roof_tiles", "Classical Roofs & Timber", "Kiln-fire glazed tiles", "§o\"Batch-fire Cyan, Jade, and Gold Glazed Tiles in the Porcelain Kiln, then cut eaves and finials!\"§r", "Pair with connected pillars, plaster walls, and antique screens."},
@@ -1035,6 +1041,82 @@ public final class CompendiumTranslations {
                 "Fire or cut any classical roof tile or eave ornament (Cyan, Jade, or Gold tiles, ridges, eaves, or finials).",
                 "Classical glazed tiles ready for soaring eaves!",
                 "Stacking fresh glazed tiles and upturned flying eaves in the yard catches the sunlight beautifully. Paired with vermilion pillars and plaster walls, a proper pavilion is within reach.");
+
+        // EN_US concise practical guides (37 entries matching zh_cn)
+        b.add("compendium.node.seek_mortal_dust.guide",
+                "· Travel into any mountain, peak, or highland biome to advance this entry.\n· Keep an eye out for ancient ruins, nameless steles, and dungeon chests along mountain ridges.");
+        b.add("compendium.node.seek_jade_pendant.guide",
+                "· Carry the Cracked Jade Pendant on your person until the remnant soul fully awakens.\n· Once awakened, press [H] or right-click with the pendant to commune with Qing Xuanzi.");
+        b.add("compendium.node.seek_remnant_soul.guide",
+                "· Press [H] anytime to commune with Qing Xuanzi.\n· Discuss the Dao once daily to build trust, or offer refined Spirit Stones to unlock ancient Technique Jade Slips.");
+        b.add("compendium.node.seek_dao_stele.guide",
+                "· Seek an Ancient Dao Stele in highland or wilderness ruins.\n· Right-click the stele to begin comprehension and stand nearby (or sit on a Meditation Cushion) without straying far.\n· Completing comprehension enters Early Qi Refining and awakens your Five-Element Spirit Roots (press [K] to view).");
+        b.add("compendium.node.seek_spirit_roots.guide",
+                "· Press [K] to open the Cultivation Scroll and inspect your innate Five-Element Spirit Roots and grade.\n· While meditating with [Z], slot a matching-element or pure Spirit Stone to greatly boost Qi absorption.");
+        b.add("compendium.node.seek_realm_overview.guide",
+                "· Press [K] to open the Cultivation Scroll to check your realm, cultivation XP, Qi, and breakthrough requirements.\n· Higher realms raise the maximum grade achievable in alchemy, talismans, and forging.");
+        b.add("compendium.node.seek_realm_body.guide",
+                "· Press [B] right before an enemy strike lands to parry with your weapon.\n· Sprinting, mining, melee combat, and soaking in a Medicinal Bath Tub all advance Body Cultivation.");
+        b.add("compendium.node.seek_realm_qi.guide",
+                "· Qi Refining spans four sub-realms: Early, Mid, Late, and Peak.\n· Once cultivation XP and Qi are full, press [K] and click Breakthrough.");
+        b.add("compendium.node.seek_realm_foundation.guide",
+                "· Breaking into Foundation Establishment unlocks Earth-grade pills, talismans, and artifacts.\n· Press [R] to enter your personal Sea of Consciousness (press [R] again to return).");
+        b.add("compendium.node.seek_tribulation.guide",
+                "· Before a major breakthrough, prepare a Protection Array, Rejuvenation Pills, and Heartguard Talismans in open ground.\n· When ready, press [K] to open the Cultivation Scroll and initiate the breakthrough.");
+        b.add("compendium.node.seek_meditation.guide",
+                "· Press [Z] to meditate; hit [Space] the instant the light enters the center golden ring for a perfect cycle with double gains.\n· Slot a Spirit Stone into the meditation aid slot to speed up Qi intake and dissolve pill saturation.");
+        b.add("compendium.node.seek_cushion.guide",
+                "· Place a Meditation Cushion, right-click to sit, then press [Z] (or right-click again) for +20% meditation efficiency.\n· Press [Shift] anytime to stand up.");
+        b.add("compendium.node.seek_jade_slips.guide",
+                "· Right-click while holding a Technique Jade Slip to study it; studying duplicates increases mastery.\n· Press [K] to open the Techniques tab and select your primary cultivation art.");
+        b.add("compendium.node.seek_active_skill.guide",
+                "· Press [G] in combat to cast your primary technique (prioritizes full Sword Momentum Intent or full Blood Qi Quake).\n· Casting consumes Qi—keep an eye on your Qi bar.");
+        b.add("compendium.node.seek_sword_way.guide",
+                "· Any sword builds Sword Momentum and Sword Heart; forged Flying Swords add 3-hit combos, crescent sword waves, and [B] parrying.");
+        b.add("compendium.node.seek_sword_nurture.guide",
+                "· Keep your sword sheathed in your inventory or offhand to passively charge a swift Draw-Cut strike.\n· Press [B] just before an enemy hit lands for a perfect parry that staggers foes and surges Sword Momentum.");
+        b.add("compendium.node.seek_sword_stele.guide",
+                "· Right-click an Ancient Sword Stele while holding any sword and stand nearby to comprehend it.\n· Finishing comprehension boosts Sword Heart and unlocks a new Sword Intent style.");
+        b.add("compendium.node.seek_sword_intents.guide",
+                "· At 100% Sword Momentum, press [G] to unleash your active Sword Intent.\n· Press [K] and open the Sword Dao tab to switch between unlocked Sword Intents.");
+        b.add("compendium.node.seek_sword_flight.guide",
+                "· At Qi Refining or higher while holding a Flying Sword in main hand or offhand, press [X] to toggle Sword Flight.\n· Flight drains Qi steadily; running out triggers slow falling for a safe landing.");
+        b.add("compendium.node.seek_myriad_swords.guide",
+                "· At Flawless Sword Heart with 100% Sword Momentum, pressing [G] also summons twelve spectral flying swords.");
+        b.add("compendium.node.seek_bath_tub.guide",
+                "· Setup: place campfires or magma blocks underneath, place 1 Bath Tub to auto-expand into 2x2x2, add 3 buckets of water and dregs/herbs/pills.\n· Soaking: when the medicinal surge prompt appears, press [Shift] or right-click the tub wall to channel Qi and temper your bones.");
+        b.add("compendium.node.seek_body_fist.guide",
+                "· At Resonant Sinews or higher, Sneak + Right-Click stone with an empty hand to unleash Mountain-Shatter Fist.\n· Area of effect grows from 1x2x2 up to 5x5x5 with higher Body Realms.");
+        b.add("compendium.node.seek_body_quake.guide",
+                "· At 100% Blood Qi, press [G] empty-handed to unleash Mountain-Shatter Quake and gain Vajra Body.");
+        b.add("compendium.node.seek_shen_shi.guide",
+                "· At Qi Refining or higher, press [V] to toggle Divine Sense.\n· Outline colors: Red = Hostile, Blue = Friendly, White = Neutral (visible only to you).");
+        b.add("compendium.node.seek_freecam.guide",
+                "· Press [V] to scout freely with out-of-body Divine Sense; press [V] again to return immediately.\n· Your physical body stays vulnerable in place—take cover before scouting.");
+        b.add("compendium.node.seek_sea_dimension.guide",
+                "· At Foundation Establishment or higher, press [R] to enter your Sea of Consciousness, and press [R] again to return.");
+        b.add("compendium.node.seek_spirit_soil.guide",
+                "· Plant Spirit Herbs on Spirit Soil and fertilize with Medicinal Dregs or Spirit Stones to age them.\n· Sneak + Right-Click empty-handed to harvest leaves while preserving high-age roots.");
+        b.add("compendium.node.seek_alchemy_furnace.guide",
+                "· Clear a 3x3x3 empty space and place 1 Alchemy Furnace to auto-expand; right-click any block of it to open.\n· Finished pills eject from the front outlet—keep the front clear.");
+        b.add("compendium.node.seek_talisman_prep.guide",
+                "· Carry Yellow Talisman Paper and Cinnabar Ink, then right-click a Brush & Inkstone on a desk to begin drawing.");
+        b.add("compendium.node.seek_talisman_draw.guide",
+                "· Hold Left-Click to trace the faint golden sigil in a smooth stroke; accuracy and continuity determine talisman grade.");
+        b.add("compendium.node.seek_array_brush.guide",
+                "· Hold Right-Click on flat ground with a Spirit Brush to draw a closed ink ring; use an Ink Eraser Cloth to wipe mistakes.");
+        b.add("compendium.node.seek_array_core.guide",
+                "· Place an Array Core inside a closed ink ring, then Sneak + Right-Click ink tiles with Spirit Stones to inlay nodes.\n· Right-click the core with Spirit Stones to charge it, then right-click again to activate (use Project Ghost above as a guide).");
+        b.add("compendium.node.seek_refinery_multiblock.guide",
+                "· Build the 3x3x3 structure and right-click the Spirit Smelter Core with a Refining Hammer to form the refinery.\n· Pour 4 buckets of lava into the 2x2 pool, add fuel to the core, and toss [Q] ingots plus a Spirit Stone into the pool to smelt blanks.");
+        b.add("compendium.node.seek_anvil_hammer.guide",
+                "· With a Refining Hammer, Right-Click to tap-purify and Sneak + Right-Click to heavy-shape.\n· Reheat cooled blanks in lava or fire, then quench in water to finish the weapon.");
+        b.add("compendium.node.seek_forging_weapons.guide",
+                "· All four spirit weapons support 3-hit combos, Right-Click weapon arts, and [B] precision parries.\n· Flying Swords grant [X] flight, and every forged weapon can be inscribed with talismans.");
+        b.add("compendium.node.seek_azure_cliff_boss.guide",
+                "· Follow the Vein Compass to the Nine-Lock Sealed Cavern in Azure Cliff to challenge Lu Qingya.\n· Press [B] in rhythm to parry his Triple Slash combo and break his guard.");
+        b.add("compendium.node.craft_kiln_build.guide",
+                "· Build a 3x3x3 shell with 24 Refractory Kiln Bricks (hollow center chamber and open top chimney) and 1 Kiln Door at front-bottom center, then empty-hand right-click the door to unite it.\n· Loading: 4 left slots for unfired clay, top-center for optional glaze, bottom-center for fuel.\n· Damper drafts: Low (780°C, half fuel) / Medium (1020°C) / High (1300°C for glaze transformations).");
     }
 
     private static void quest(TranslationBuilder b, String id, String objective, String doneToast, String afterNote) {
