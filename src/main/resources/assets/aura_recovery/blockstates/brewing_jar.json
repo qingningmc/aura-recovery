@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,sealed=false": { "model": "aura_recovery:block/brewing_jar_open" },
+    "facing=east,sealed=false":  { "model": "aura_recovery:block/brewing_jar_open", "y": 90 },
+    "facing=south,sealed=false": { "model": "aura_recovery:block/brewing_jar_open", "y": 180 },
+    "facing=west,sealed=false":  { "model": "aura_recovery:block/brewing_jar_open", "y": 270 },
+    "facing=north,sealed=true":  { "model": "aura_recovery:block/brewing_jar_sealed" },
+    "facing=east,sealed=true":   { "model": "aura_recovery:block/brewing_jar_sealed", "y": 90 },
+    "facing=south,sealed=true":  { "model": "aura_recovery:block/brewing_jar_sealed", "y": 180 },
+    "facing=west,sealed=true":   { "model": "aura_recovery:block/brewing_jar_sealed", "y": 270 }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:redstone",
+    "minecraft:redstone",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "count": 4,
+    "id": "aura_recovery:cinnabar_ink"
+  }
+}

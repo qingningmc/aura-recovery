@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "aura_recovery:block/frost_sha_stone_bricks"
+  }
+}

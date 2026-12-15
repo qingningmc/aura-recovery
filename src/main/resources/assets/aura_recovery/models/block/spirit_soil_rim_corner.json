@@ -1,0 +1,19 @@
+{
+  "textures": {
+    "side": "aura_recovery:block/spirit_soil_side"
+  },
+  "elements": [
+    {
+      "name": "rim_corner_nw",
+      "from": [0, 15, 0],
+      "to": [1.5, 16, 1.5],
+      "faces": {
+        "up":    {"uv": [0, 0, 2, 2], "texture": "#side"},
+        "north": {"uv": [0, 0, 2, 1], "texture": "#side"},
+        "south": {"uv": [0, 0, 2, 1], "texture": "#side"},
+        "west":  {"uv": [0, 0, 2, 1], "texture": "#side"},
+        "east":  {"uv": [0, 0, 2, 1], "texture": "#side"}
+      }
+    }
+  ]
+}

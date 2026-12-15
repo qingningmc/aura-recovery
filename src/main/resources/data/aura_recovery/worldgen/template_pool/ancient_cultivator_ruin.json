@@ -1,0 +1,14 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "aura_recovery:ancient_cultivator_ruin",
+        "processors": "aura_recovery:ancient_ruin_weathering",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

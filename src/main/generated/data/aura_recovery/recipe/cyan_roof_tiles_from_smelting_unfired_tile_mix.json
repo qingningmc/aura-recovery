@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "group": "roof_tiles",
+  "ingredient": "aura_recovery:unfired_tile_mix",
+  "result": {
+    "id": "aura_recovery:cyan_roof_tiles"
+  }
+}

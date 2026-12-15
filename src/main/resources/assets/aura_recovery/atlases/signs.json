@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "aura_recovery:directory",
+      "prefix": "entity/signs/",
+      "source": "entity/signs"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "textures": {
+    "particle": "aura_recovery:block/tabletop_ornaments",
+    "0": "aura_recovery:block/tabletop_ornaments"
+  },
+  "display": {
+    "gui": { "rotation": [30, 225, 0], "translation": [0, 2.5, 0], "scale": [1.2, 1.2, 1.2] },
+    "ground": { "translation": [0, 3, 0], "scale": [0.65, 0.65, 0.65] },
+    "fixed": { "translation": [0, 2.5, 0], "scale": [0.95, 0.95, 0.95] },
+    "thirdperson_righthand": { "rotation": [65, 45, 0], "translation": [0, 3.0, 1.0], "scale": [0.7, 0.7, 0.7] },
+    "firstperson_righthand": { "rotation": [0, 45, 0], "translation": [0, 3.2, 0], "scale": [0.75, 0.75, 0.75] }
+  },
+  "elements": [
+    {
+      "name": "tool_box_base",
+      "from": [5.0, 0.0, 5.0],
+      "to": [10.8, 1.6, 7.6],
+      "faces": {
+        "up":    {"uv": [8, 8, 14, 11], "texture": "#0"},
+        "north": {"uv": [8, 11, 14, 13], "texture": "#0"},
+        "south": {"uv": [8, 11, 14, 13], "texture": "#0"},
+        "west":  {"uv": [8, 11, 11, 13], "texture": "#0"},
+        "east":  {"uv": [8, 11, 11, 13], "texture": "#0"}
+      }
+    },
+    {
+      "name": "chisel_1",
+      "from": [5.8, 1.2, 5.8],
+      "to": [6.5, 5.2, 6.5],
+      "rotation": {"angle": 22.5, "axis": "x", "origin": [6.1, 1.2, 6.1]},
+      "faces": {
+        "north": {"uv": [12, 2, 13, 7], "texture": "#0"},
+        "south": {"uv": [12, 2, 13, 7], "texture": "#0"},
+        "west":  {"uv": [12, 2, 13, 7], "texture": "#0"},
+        "east":  {"uv": [12, 2, 13, 7], "texture": "#0"},
+        "up":    {"uv": [12, 2, 13, 3], "texture": "#0"}
+      }
+    },
+    {
+      "name": "chisel_2",
+      "from": [7.5, 1.2, 5.8],
+      "to": [8.2, 5.5, 6.5],
+      "rotation": {"angle": 22.5, "axis": "x", "origin": [7.8, 1.2, 6.1]},
+      "faces": {
+        "north": {"uv": [12, 2, 13, 7], "texture": "#0"},
+        "south": {"uv": [12, 2, 13, 7], "texture": "#0"},
+        "west":  {"uv": [12, 2, 13, 7], "texture": "#0"},
+        "east":  {"uv": [12, 2, 13, 7], "texture": "#0"},
+        "up":    {"uv": [12, 2, 13, 3], "texture": "#0"}
+      }
+    },
+    {
+      "name": "chisel_3",
+      "from": [9.2, 1.2, 5.8],
+      "to": [9.9, 4.8, 6.5],
+      "rotation": {"angle": 22.5, "axis": "x", "origin": [9.5, 1.2, 6.1]},
+      "faces": {
+        "north": {"uv": [12, 2, 13, 7], "texture": "#0"},
+        "south": {"uv": [12, 2, 13, 7], "texture": "#0"},
+        "west":  {"uv": [12, 2, 13, 7], "texture": "#0"},
+        "east":  {"uv": [12, 2, 13, 7], "texture": "#0"},
+        "up":    {"uv": [12, 2, 13, 3], "texture": "#0"}
+      }
+    },
+    {
+      "name": "mallet_head",
+      "from": [5.5, 0.0, 8.6],
+      "to": [7.8, 1.5, 10.2],
+      "rotation": {"angle": -22.5, "axis": "y", "origin": [6.6, 0.7, 9.4]},
+      "faces": {
+        "up":    {"uv": [8, 0, 11, 2], "texture": "#0"},
+        "north": {"uv": [8, 0, 11, 2], "texture": "#0"},
+        "south": {"uv": [8, 0, 11, 2], "texture": "#0"},
+        "west":  {"uv": [8, 13, 10, 15], "texture": "#0"},
+        "east":  {"uv": [8, 13, 10, 15], "texture": "#0"}
+      }
+    },
+    {
+      "name": "mallet_handle",
+      "from": [7.6, 0.45, 9.1],
+      "to": [11.0, 1.05, 9.7],
+      "rotation": {"angle": -22.5, "axis": "y", "origin": [6.6, 0.7, 9.4]},
+      "faces": {
+        "up":    {"uv": [8, 0, 12, 1], "texture": "#0"},
+        "north": {"uv": [8, 0, 12, 1], "texture": "#0"},
+        "south": {"uv": [8, 0, 12, 1], "texture": "#0"},
+        "east":  {"uv": [8, 0, 9, 1], "texture": "#0"}
+      }
+    }
+  ]
+}

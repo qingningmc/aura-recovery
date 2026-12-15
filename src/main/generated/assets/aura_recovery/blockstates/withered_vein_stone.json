@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "aura_recovery:block/withered_vein_stone"
+      },
+      {
+        "model": "aura_recovery:block/withered_vein_stone",
+        "y": 90
+      },
+      {
+        "model": "aura_recovery:block/withered_vein_stone",
+        "y": 180
+      },
+      {
+        "model": "aura_recovery:block/withered_vein_stone",
+        "y": 270
+      }
+    ]
+  }
+}

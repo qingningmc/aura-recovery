@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:clay_ball",
+    "L": "#minecraft:leaves"
+  },
+  "pattern": [
+    " L ",
+    "C C"
+  ],
+  "result": {
+    "count": 2,
+    "id": "aura_recovery:tea_cup"
+  }
+}

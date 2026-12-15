@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=single": {
+      "model": "aura_recovery:block/white_plaster_wall_single"
+    },
+    "part=bottom": {
+      "model": "aura_recovery:block/white_plaster_wall_bottom"
+    },
+    "part=middle": {
+      "model": "aura_recovery:block/white_plaster_wall_middle"
+    },
+    "part=top": {
+      "model": "aura_recovery:block/white_plaster_wall_top"
+    }
+  }
+}

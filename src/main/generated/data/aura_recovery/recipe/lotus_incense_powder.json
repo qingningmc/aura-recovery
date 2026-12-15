@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "aura_recovery:night_lotus_dew",
+    "aura_recovery:smoked_cypress_wood"
+  ],
+  "result": {
+    "count": 2,
+    "id": "aura_recovery:lotus_incense_powder"
+  }
+}

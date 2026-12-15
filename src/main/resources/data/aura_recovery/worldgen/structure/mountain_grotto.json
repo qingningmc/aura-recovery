@@ -1,0 +1,7 @@
+{
+  "type": "aura_recovery:mountain_grotto",
+  "biomes": "#aura_recovery:has_structure/mountain_grotto",
+  "spawn_overrides": {},
+  "step": "underground_structures",
+  "terrain_adaptation": "none"
+}

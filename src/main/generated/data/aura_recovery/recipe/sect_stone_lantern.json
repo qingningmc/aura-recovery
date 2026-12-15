@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:stone_bricks",
+    "S": "aura_recovery:spirit_stone"
+  },
+  "pattern": [
+    " B ",
+    "BSB",
+    " B "
+  ],
+  "result": {
+    "count": 2,
+    "id": "aura_recovery:sect_stone_lantern"
+  }
+}

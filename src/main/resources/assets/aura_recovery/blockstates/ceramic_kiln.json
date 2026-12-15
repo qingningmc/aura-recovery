@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "facing=north,formed=false": {
+      "model": "aura_recovery:block/ceramic_kiln_unformed"
+    },
+    "facing=north,formed=true": {
+      "model": "aura_recovery:block/kiln_invisible"
+    },
+    "facing=east,formed=false": {
+      "model": "aura_recovery:block/ceramic_kiln_unformed",
+      "y": 90
+    },
+    "facing=east,formed=true": {
+      "model": "aura_recovery:block/kiln_invisible"
+    },
+    "facing=south,formed=false": {
+      "model": "aura_recovery:block/ceramic_kiln_unformed",
+      "y": 180
+    },
+    "facing=south,formed=true": {
+      "model": "aura_recovery:block/kiln_invisible"
+    },
+    "facing=west,formed=false": {
+      "model": "aura_recovery:block/ceramic_kiln_unformed",
+      "y": 270
+    },
+    "facing=west,formed=true": {
+      "model": "aura_recovery:block/kiln_invisible"
+    }
+  }
+}

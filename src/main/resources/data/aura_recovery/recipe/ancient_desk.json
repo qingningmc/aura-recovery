@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "#minecraft:planks",
+    "B": "minecraft:book",
+    "S": "minecraft:bookshelf"
+  },
+  "pattern": [
+    "PBP",
+    "PSP",
+    "P P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:ancient_desk"
+  }
+}

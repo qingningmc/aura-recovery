@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "aura_recovery:deer_antler",
+    "minecraft:honey_bottle",
+    "aura_recovery:peach"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:deer_antler_salve"
+  }
+}

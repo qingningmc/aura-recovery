@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_smoked_maple_resin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "aura_recovery:smoked_maple_resin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "aura_recovery:maple_incense_powder"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_smoked_maple_resin"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "aura_recovery:maple_incense_powder"
+    ]
+  }
+}

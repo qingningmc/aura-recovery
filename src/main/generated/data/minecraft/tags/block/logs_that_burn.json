@@ -1,0 +1,25 @@
+{
+  "values": [
+    "aura_recovery:spirit_log",
+    "aura_recovery:spirit_wood",
+    "aura_recovery:stripped_spirit_wood",
+    "aura_recovery:stripped_spirit_log",
+    "aura_recovery:peach_log",
+    "aura_recovery:peach_wood",
+    "aura_recovery:stripped_peach_wood",
+    "aura_recovery:stripped_peach_log",
+    "aura_recovery:crimson_maple_log",
+    "aura_recovery:crimson_maple_wood",
+    "aura_recovery:stripped_crimson_maple_wood",
+    "aura_recovery:stripped_crimson_maple_log",
+    "aura_recovery:ancient_cypress_log",
+    "aura_recovery:ancient_cypress_wood",
+    "aura_recovery:stripped_ancient_cypress_wood",
+    "aura_recovery:stripped_ancient_cypress_log",
+    "aura_recovery:spirit_willow_log",
+    "aura_recovery:spirit_willow_wood",
+    "aura_recovery:stripped_spirit_willow_wood",
+    "aura_recovery:stripped_spirit_willow_log",
+    "aura_recovery:resin_crimson_maple_log"
+  ]
+}

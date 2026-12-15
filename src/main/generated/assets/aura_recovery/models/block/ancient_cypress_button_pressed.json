@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button_pressed",
+  "textures": {
+    "texture": "aura_recovery:block/ancient_cypress_planks"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "S": "aura_recovery:spirit_stone",
+    "T": "aura_recovery:cyan_roof_tiles"
+  },
+  "pattern": [
+    "GTG",
+    "TST",
+    " T "
+  ],
+  "result": {
+    "count": 4,
+    "id": "aura_recovery:gold_glazed_tiles"
+  }
+}

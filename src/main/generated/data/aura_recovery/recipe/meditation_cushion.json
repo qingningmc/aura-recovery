@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "minecraft:cyan_dye",
+    "H": "minecraft:hay_block",
+    "W": "minecraft:white_wool"
+  },
+  "pattern": [
+    "WDW",
+    "HWH"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:meditation_cushion"
+  }
+}

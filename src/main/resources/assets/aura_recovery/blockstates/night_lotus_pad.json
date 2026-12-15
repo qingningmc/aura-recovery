@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "aura_recovery:block/night_lotus_pad"
+      },
+      {
+        "model": "aura_recovery:block/night_lotus_pad",
+        "y": 90
+      },
+      {
+        "model": "aura_recovery:block/night_lotus_pad",
+        "y": 180
+      },
+      {
+        "model": "aura_recovery:block/night_lotus_pad",
+        "y": 270
+      }
+    ]
+  }
+}

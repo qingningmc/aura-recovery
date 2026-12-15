@@ -1,0 +1,20 @@
+// 1.21.11	-999999999-01-01T00:00:00	Aura_Recovery/Tags for minecraft:block
+a769e8c462b21f2e0673c6a89fda1e059acffebc data/minecraft/tags/block/buttons.json
+8f711be32c6c766dee038f57551f26c3920c49fe data/minecraft/tags/block/dirt.json
+15fac81e30f744fd4c75809271e8ae8f2eb53ea8 data/minecraft/tags/block/fence_gates.json
+cad011141abb39b793b542b97179a263b6d8f1c6 data/minecraft/tags/block/fences.json
+899e6f4d5de9a75533065f1d7d04e30b9920dcab data/minecraft/tags/block/flowers.json
+f154c08efa44910edd31895c865e6814a57eaa79 data/minecraft/tags/block/leaves.json
+949ec945ab077433814ee24466c4b401044ece59 data/minecraft/tags/block/logs_that_burn.json
+b95cd466dc04b6d1def00225e51dcaeedc57b11c data/minecraft/tags/block/mineable/axe.json
+132492136fffd1927bf6fdeb4786167edc1e7f0c data/minecraft/tags/block/mineable/hoe.json
+d05eb5f13041aec082f1a731e21272574fb177e0 data/minecraft/tags/block/mineable/pickaxe.json
+e5050a87256458d56f9366bd248557720e1db4f5 data/minecraft/tags/block/mineable/shovel.json
+a0ee31e673e3cc582b5e9240556d6355e9ed2551 data/minecraft/tags/block/needs_iron_tool.json
+419d2e05a7f0ab4e79d05610e470f18a2bd387b1 data/minecraft/tags/block/overworld_carver_replaceables.json
+66227b9a7c1f043e60d5b22ec78f8fcae1bb2a6c data/minecraft/tags/block/planks.json
+8755f944eb1afdaaf4f7b194fa589b8a35df88f4 data/minecraft/tags/block/pressure_plates.json
+125b45cebc50d37cf7fe82e9a40fef68d561471b data/minecraft/tags/block/slabs.json
+ee9f0b76af5c3cb7061b09c62d7dba21fd43d57e data/minecraft/tags/block/stairs.json
+46410945d5e3619cc4b89cb2414f65dbf48e381f data/minecraft/tags/block/walls.json
+cad011141abb39b793b542b97179a263b6d8f1c6 data/minecraft/tags/block/wooden_fences.json

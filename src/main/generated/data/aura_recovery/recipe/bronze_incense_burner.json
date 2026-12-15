@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:gold_ingot",
+    "K": "minecraft:charcoal"
+  },
+  "pattern": [
+    "CGC",
+    "CKC",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:bronze_incense_burner"
+  }
+}

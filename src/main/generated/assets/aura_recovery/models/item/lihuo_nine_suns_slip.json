@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aura_recovery:item/lihuo_nine_suns_slip"
+  }
+}

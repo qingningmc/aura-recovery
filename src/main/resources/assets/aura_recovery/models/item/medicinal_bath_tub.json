@@ -1,0 +1,18 @@
+{
+  "textures": {
+    "particle": "aura_recovery:block/medicinal_bath_tub",
+    "tub": "aura_recovery:block/medicinal_bath_tub"
+  },
+  "elements": [
+    {"from": [2, 1, 2], "to": [14, 3, 14], "faces": {"up":{"uv":[0,0,16,16],"texture":"#tub"},"down":{"uv":[0,0,16,16],"texture":"#tub"},"north":{"uv":[0,12,16,15],"texture":"#tub"},"south":{"uv":[0,12,16,15],"texture":"#tub"},"west":{"uv":[0,12,16,15],"texture":"#tub"},"east":{"uv":[0,12,16,15],"texture":"#tub"}}},
+    {"from": [2, 3, 2], "to": [4, 14, 14], "faces": {"north":{"uv":[0,0,3,14],"texture":"#tub"},"south":{"uv":[0,0,3,14],"texture":"#tub"},"west":{"uv":[0,0,16,14],"texture":"#tub"},"east":{"uv":[0,0,16,14],"texture":"#tub"},"up":{"uv":[0,0,3,16],"texture":"#tub"}}},
+    {"from": [12, 3, 2], "to": [14, 14, 14], "faces": {"north":{"uv":[0,0,3,14],"texture":"#tub"},"south":{"uv":[0,0,3,14],"texture":"#tub"},"west":{"uv":[0,0,16,14],"texture":"#tub"},"east":{"uv":[0,0,16,14],"texture":"#tub"},"up":{"uv":[0,0,3,16],"texture":"#tub"}}},
+    {"from": [4, 3, 2], "to": [12, 14, 4], "faces": {"north":{"uv":[2,0,14,14],"texture":"#tub"},"south":{"uv":[2,0,14,14],"texture":"#tub"},"up":{"uv":[2,0,14,3],"texture":"#tub"}}},
+    {"from": [4, 3, 12], "to": [12, 14, 14], "faces": {"north":{"uv":[2,0,14,14],"texture":"#tub"},"south":{"uv":[2,0,14,14],"texture":"#tub"},"up":{"uv":[2,0,14,3],"texture":"#tub"}}}
+  ],
+  "display": {
+    "gui": {"rotation": [28, 45, 0], "scale": [0.68, 0.68, 0.68]},
+    "ground": {"scale": [0.35, 0.35, 0.35]},
+    "thirdperson_righthand": {"rotation": [55, 45, 0], "scale": [0.4, 0.4, 0.4]}
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "aura_recovery:block/danxia_red_rock"
+      },
+      {
+        "model": "aura_recovery:block/danxia_red_rock",
+        "y": 90
+      },
+      {
+        "model": "aura_recovery:block/danxia_red_rock",
+        "y": 180
+      },
+      {
+        "model": "aura_recovery:block/danxia_red_rock",
+        "y": 270
+      }
+    ]
+  }
+}

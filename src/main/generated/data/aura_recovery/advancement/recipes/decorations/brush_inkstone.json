@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "aura_recovery:brush_inkstone"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_yellow_talisman_paper": {
+      "conditions": {
+        "items": [
+          {
+            "items": "aura_recovery:yellow_talisman_paper"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_yellow_talisman_paper"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "aura_recovery:brush_inkstone"
+    ]
+  }
+}

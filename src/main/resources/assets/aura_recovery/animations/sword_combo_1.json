@@ -1,0 +1,46 @@
+{
+  "id": "sword_combo_1",
+  "loop": false,
+  "upperBodyOnly": true,
+  "blendInTicks": 1.5,
+  "blendOutTicks": 3.0,
+  "keyframes": [
+    {
+      "durationTicks": 3,
+      "easing": "ease_out",
+      "bones": {
+        "chest": { "rot": [-6.0, -26.0, 0.0] },
+        "right_upper_arm": { "rot": [-108.0, -34.0, 18.0] },
+        "right_forearm": { "rot": [-48.0, 0.0, 0.0] },
+        "right_hand_item": { "rot": [-12.0, 0.0, -10.0] },
+        "left_upper_arm": { "rot": [-32.0, 22.0, -12.0] },
+        "left_forearm": { "rot": [-62.0, 0.0, 0.0] }
+      }
+    },
+    {
+      "durationTicks": 3,
+      "easing": "snap",
+      "events": ["sound_sword_swing", "particle_sword_arc", "combat_hit_window"],
+      "bones": {
+        "chest": { "rot": [12.0, 32.0, 0.0] },
+        "right_upper_arm": { "rot": [-34.0, 46.0, 24.0] },
+        "right_forearm": { "rot": [-18.0, 0.0, 0.0] },
+        "right_hand_item": { "rot": [34.0, 0.0, 16.0] },
+        "left_upper_arm": { "rot": [18.0, -16.0, -18.0] },
+        "left_forearm": { "rot": [-42.0, 0.0, 0.0] }
+      }
+    },
+    {
+      "durationTicks": 3,
+      "easing": "ease_out",
+      "bones": {
+        "chest": { "rot": [4.0, 14.0, 0.0] },
+        "right_upper_arm": { "rot": [-42.0, 22.0, 12.0] },
+        "right_forearm": { "rot": [-32.0, 0.0, 0.0] },
+        "right_hand_item": { "rot": [10.0, 0.0, 0.0] },
+        "left_upper_arm": { "rot": [-8.0, 8.0, -10.0] },
+        "left_forearm": { "rot": [-30.0, 0.0, 0.0] }
+      }
+    }
+  ]
+}

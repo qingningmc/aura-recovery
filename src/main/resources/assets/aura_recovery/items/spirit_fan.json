@@ -1,0 +1,39 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 1,
+    "cases": [
+      {
+        "when": "crane_feather",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aura_recovery:item/spirit_fan_crane_feather",
+          "tints": [
+            { "type": "minecraft:constant", "value": -1 },
+            { "type": "minecraft:custom_model_data", "index": 0, "default": 10410239 }
+          ]
+        }
+      },
+      {
+        "when": "talisman_paper",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aura_recovery:item/spirit_fan_talisman_paper",
+          "tints": [
+            { "type": "minecraft:constant", "value": -1 },
+            { "type": "minecraft:custom_model_data", "index": 0, "default": 10410239 }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "aura_recovery:item/spirit_fan",
+      "tints": [
+        { "type": "minecraft:constant", "value": -1 },
+        { "type": "minecraft:custom_model_data", "index": 0, "default": 10410239 }
+      ]
+    }
+  }
+}

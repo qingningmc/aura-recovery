@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,tail=false": { "model": "aura_recovery:block/guqin_head", "y": 180 },
+    "facing=east,tail=false":  { "model": "aura_recovery:block/guqin_head", "y": 270 },
+    "facing=south,tail=false": { "model": "aura_recovery:block/guqin_head" },
+    "facing=west,tail=false":  { "model": "aura_recovery:block/guqin_head", "y": 90 },
+    "facing=north,tail=true":  { "model": "aura_recovery:block/guqin_tail", "y": 180 },
+    "facing=east,tail=true":   { "model": "aura_recovery:block/guqin_tail", "y": 270 },
+    "facing=south,tail=true":  { "model": "aura_recovery:block/guqin_tail" },
+    "facing=west,tail=true":   { "model": "aura_recovery:block/guqin_tail", "y": 90 }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_glass_pane_side",
+  "textures": {
+    "edge": "aura_recovery:block/peach_planks",
+    "pane": "aura_recovery:block/peach_lattice_window"
+  }
+}

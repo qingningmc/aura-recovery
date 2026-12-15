@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "aura_recovery:block/spirit_willow_wood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "aura_recovery:block/spirit_willow_wood"
+    },
+    "axis=z": {
+      "model": "aura_recovery:block/spirit_willow_wood",
+      "x": 90
+    }
+  }
+}

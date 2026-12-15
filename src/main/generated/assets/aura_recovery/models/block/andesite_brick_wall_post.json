@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_post",
+  "textures": {
+    "wall": "aura_recovery:block/andesite_bricks"
+  }
+}

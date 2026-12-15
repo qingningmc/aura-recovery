@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "part=0": { "model": "aura_recovery:block/medicinal_bath_tub_lower", "uvlock": true },
+    "part=1": { "model": "aura_recovery:block/medicinal_bath_tub_lower", "y": 90, "uvlock": true },
+    "part=3": { "model": "aura_recovery:block/medicinal_bath_tub_lower", "y": 180, "uvlock": true },
+    "part=2": { "model": "aura_recovery:block/medicinal_bath_tub_lower", "y": 270, "uvlock": true },
+    "part=4": { "model": "aura_recovery:block/medicinal_bath_tub_upper", "uvlock": true },
+    "part=5": { "model": "aura_recovery:block/medicinal_bath_tub_upper", "y": 90, "uvlock": true },
+    "part=7": { "model": "aura_recovery:block/medicinal_bath_tub_upper", "y": 180, "uvlock": true },
+    "part=6": { "model": "aura_recovery:block/medicinal_bath_tub_upper", "y": 270, "uvlock": true }
+  }
+}

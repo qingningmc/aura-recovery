@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "aura_recovery:block/jade_fruit_leaves_2"
+  }
+}

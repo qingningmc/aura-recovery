@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "aura_recovery:block/peach_wood_slab"
+    },
+    "type=double": {
+      "model": "aura_recovery:block/peach_planks"
+    },
+    "type=top": {
+      "model": "aura_recovery:block/peach_wood_slab_top"
+    }
+  }
+}

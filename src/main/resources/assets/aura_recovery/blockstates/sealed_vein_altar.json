@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "unsealed=false": { "model": "aura_recovery:block/sealed_vein_altar" },
+    "unsealed=true":  { "model": "aura_recovery:block/sealed_vein_altar_unsealed" }
+  }
+}

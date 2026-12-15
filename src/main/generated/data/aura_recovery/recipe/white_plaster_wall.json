@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": "minecraft:bone_meal",
+    "C": "minecraft:clay_ball",
+    "D": "minecraft:coarse_dirt"
+  },
+  "pattern": [
+    "CDC",
+    "DBD",
+    "CDC"
+  ],
+  "result": {
+    "count": 8,
+    "id": "aura_recovery:white_plaster_wall"
+  }
+}

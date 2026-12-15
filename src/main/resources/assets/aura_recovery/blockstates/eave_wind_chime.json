@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "alert=false": {
+      "model": "aura_recovery:block/eave_wind_chime"
+    },
+    "alert=true": {
+      "model": "aura_recovery:block/eave_wind_chime_alert"
+    }
+  }
+}

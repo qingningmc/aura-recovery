@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:clay_ball",
+    "I": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "I I",
+    "C C",
+    "CIC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:unfired_seal_burner"
+  }
+}

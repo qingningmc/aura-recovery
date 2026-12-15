@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_right",
+  "textures": {
+    "bottom": "aura_recovery:block/crimson_maple_door_bottom",
+    "top": "aura_recovery:block/crimson_maple_door_top"
+  }
+}

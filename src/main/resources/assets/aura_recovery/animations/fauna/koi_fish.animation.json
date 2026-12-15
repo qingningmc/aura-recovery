@@ -1,0 +1,18 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "swim": {
+      "loop": true,
+      "animation_length": 1.0,
+      "bones": {
+        "Body": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 360) * 0.2",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

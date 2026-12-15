@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "aura_recovery:block/xuande_seal_burner"
+    },
+    "facing=east": {
+      "model": "aura_recovery:block/xuande_seal_burner",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "aura_recovery:block/xuande_seal_burner",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "aura_recovery:block/xuande_seal_burner",
+      "y": 270
+    }
+  }
+}

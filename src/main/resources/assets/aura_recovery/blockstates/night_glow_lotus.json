@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "blooming=true": {
+      "model": "aura_recovery:block/night_glow_lotus_blooming"
+    },
+    "blooming=false": {
+      "model": "aura_recovery:block/night_glow_lotus_closed"
+    }
+  }
+}

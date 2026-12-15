@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "S": "aura_recovery:spirit_stone",
+    "T": "aura_recovery:cyan_roof_tiles"
+  },
+  "pattern": [
+    " T ",
+    "TST",
+    " T "
+  ],
+  "result": {
+    "count": 4,
+    "id": "aura_recovery:jade_glazed_tiles"
+  }
+}

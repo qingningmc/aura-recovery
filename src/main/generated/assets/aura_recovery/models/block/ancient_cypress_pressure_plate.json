@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/pressure_plate_up",
+  "textures": {
+    "texture": "aura_recovery:block/ancient_cypress_planks"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "aura_recovery:block/granite_bricks",
+    "side": "aura_recovery:block/granite_bricks",
+    "top": "aura_recovery:block/granite_bricks"
+  }
+}

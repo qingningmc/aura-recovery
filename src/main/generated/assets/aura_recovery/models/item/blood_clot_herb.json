@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aura_recovery:block/blood_clot_herb"
+  }
+}

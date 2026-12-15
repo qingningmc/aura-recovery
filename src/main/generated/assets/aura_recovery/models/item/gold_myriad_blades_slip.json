@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aura_recovery:item/gold_myriad_blades_slip"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "has_sap=false,leaves=none,natural_top=true": {
+      "model": "aura_recovery:block/jade_bamboo_natural"
+    },
+    "has_sap=true,leaves=none,natural_top=true": {
+      "model": "aura_recovery:block/jade_bamboo_natural"
+    },
+    "has_sap=false,leaves=none,natural_top=false": {
+      "model": "aura_recovery:block/jade_bamboo_cut"
+    },
+    "has_sap=true,leaves=none,natural_top=false": {
+      "model": "aura_recovery:block/jade_bamboo_sap"
+    },
+    "has_sap=false,leaves=small,natural_top=true": {
+      "model": "aura_recovery:block/jade_bamboo_natural_small"
+    },
+    "has_sap=true,leaves=small,natural_top=true": {
+      "model": "aura_recovery:block/jade_bamboo_natural_small"
+    },
+    "has_sap=false,leaves=small,natural_top=false": {
+      "model": "aura_recovery:block/jade_bamboo_cut_small"
+    },
+    "has_sap=true,leaves=small,natural_top=false": {
+      "model": "aura_recovery:block/jade_bamboo_sap_small"
+    },
+    "has_sap=false,leaves=large,natural_top=true": {
+      "model": "aura_recovery:block/jade_bamboo_natural_large"
+    },
+    "has_sap=true,leaves=large,natural_top=true": {
+      "model": "aura_recovery:block/jade_bamboo_natural_large"
+    },
+    "has_sap=false,leaves=large,natural_top=false": {
+      "model": "aura_recovery:block/jade_bamboo_cut_large"
+    },
+    "has_sap=true,leaves=large,natural_top=false": {
+      "model": "aura_recovery:block/jade_bamboo_sap_large"
+    }
+  }
+}

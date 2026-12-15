@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "aura_recovery:spirit_stone"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:seeking_immortality_tome"
+  }
+}

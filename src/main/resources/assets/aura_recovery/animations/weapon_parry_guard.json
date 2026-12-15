@@ -1,0 +1,33 @@
+{
+  "id": "weapon_parry_guard",
+  "loop": true,
+  "upperBodyOnly": true,
+  "blendInTicks": 1.5,
+  "blendOutTicks": 2.5,
+  "keyframes": [
+    {
+      "durationTicks": 12,
+      "easing": "ease_in_out",
+      "bones": {
+        "chest": { "rot": [6.0, -18.0, 0.0] },
+        "right_upper_arm": { "rot": [-54.0, -30.0, 20.0] },
+        "right_forearm": { "rot": [-54.0, 10.0, 0.0] },
+        "right_hand_item": { "rot": [-12.0, 18.0, -48.0] },
+        "left_upper_arm": { "rot": [-48.0, 28.0, -12.0] },
+        "left_forearm": { "rot": [-52.0, -12.0, 0.0] }
+      }
+    },
+    {
+      "durationTicks": 12,
+      "easing": "ease_in_out",
+      "bones": {
+        "chest": { "rot": [8.0, -18.0, 0.0] },
+        "right_upper_arm": { "rot": [-56.0, -30.0, 20.0] },
+        "right_forearm": { "rot": [-56.0, 10.0, 0.0] },
+        "right_hand_item": { "rot": [-12.0, 18.0, -48.0] },
+        "left_upper_arm": { "rot": [-50.0, 28.0, -12.0] },
+        "left_forearm": { "rot": [-54.0, -12.0, 0.0] }
+      }
+    }
+  ]
+}

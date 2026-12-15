@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "aura_recovery:danxia_red_rock",
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:danxia_red_rock_brick_stairs"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "aura_recovery:granite_bricks",
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:granite_brick_wall"
+  }
+}

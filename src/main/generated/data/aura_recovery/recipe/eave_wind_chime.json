@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:gold_nugget",
+    "P": "#minecraft:planks",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    " P ",
+    "GCG",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:eave_wind_chime"
+  }
+}

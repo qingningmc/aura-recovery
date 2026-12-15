@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aura_recovery:item/ice_frost_cones_slip"
+  }
+}

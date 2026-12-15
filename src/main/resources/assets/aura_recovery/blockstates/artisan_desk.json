@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "aura_recovery:block/artisan_desk" },
+    "facing=east":  { "model": "aura_recovery:block/artisan_desk", "y": 90 },
+    "facing=south": { "model": "aura_recovery:block/artisan_desk", "y": 180 },
+    "facing=west":  { "model": "aura_recovery:block/artisan_desk", "y": 270 }
+  }
+}

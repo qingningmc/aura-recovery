@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:mul",
+  "argument1": "aura_recovery:taoyuan/locale_gate",
+  "argument2": "aura_recovery:taoyuan/rim_gate"
+}

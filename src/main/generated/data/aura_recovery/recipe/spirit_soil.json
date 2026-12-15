@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": "minecraft:dirt",
+    "M": "aura_recovery:medicinal_dregs",
+    "S": "aura_recovery:spirit_stone"
+  },
+  "pattern": [
+    "DD",
+    "MS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "aura_recovery:spirit_soil"
+  }
+}

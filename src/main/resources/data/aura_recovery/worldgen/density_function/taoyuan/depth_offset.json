@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": {
+      "type": "minecraft:mul",
+      "argument1": "aura_recovery:taoyuan/gate",
+      "argument2": -0.1171875
+    },
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": "aura_recovery:taoyuan/rim",
+      "argument2": 0.15625
+    }
+  }
+}

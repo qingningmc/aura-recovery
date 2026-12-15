@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "aura_recovery:block/withered_vein_stone_bricks",
+    "side": "aura_recovery:block/withered_vein_stone_bricks",
+    "top": "aura_recovery:block/withered_vein_stone_bricks"
+  }
+}

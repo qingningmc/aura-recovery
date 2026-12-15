@@ -1,0 +1,73 @@
+{
+  "type": "minecraft:tree",
+  "config": {
+    "decorators": [
+      {
+        "type": "aura_recovery:willow_strand",
+        "max_length": 5,
+        "min_length": 2,
+        "probability": 0.42
+      }
+    ],
+    "dirt_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:dirt"
+      }
+    },
+    "foliage_placer": {
+      "type": "aura_recovery:weeping_willow_foliage",
+      "curtain_length": 3,
+      "height": 3,
+      "offset": 0,
+      "radius": 3
+    },
+    "foliage_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "aura_recovery:spirit_willow_leaves",
+        "Properties": {
+          "distance": "7",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      }
+    },
+    "force_dirt": false,
+    "ignore_vines": true,
+    "minimum_size": {
+      "type": "minecraft:two_layers_feature_size",
+      "limit": 1,
+      "lower_size": 0,
+      "upper_size": 2
+    },
+    "trunk_placer": {
+      "type": "aura_recovery:oriental_gnarled_trunk",
+      "base_height": 5,
+      "branch_count": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 4,
+        "min_inclusive": 3
+      },
+      "branch_length": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 5,
+        "min_inclusive": 3
+      },
+      "droop_tip": true,
+      "height_rand_a": 2,
+      "height_rand_b": 1,
+      "lean_strength": 0.85,
+      "root_flare": true
+    },
+    "trunk_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "aura_recovery:spirit_willow_log",
+        "Properties": {
+          "axis": "y"
+        }
+      }
+    }
+  }
+}

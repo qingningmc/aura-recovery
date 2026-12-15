@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "aura_recovery:block/spirit_willow_vines"
+    },
+    "tip=true": {
+      "model": "aura_recovery:block/spirit_willow_vines_tip"
+    }
+  }
+}

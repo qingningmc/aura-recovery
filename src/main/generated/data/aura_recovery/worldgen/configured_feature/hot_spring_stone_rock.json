@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:forest_rock",
+  "config": {
+    "state": {
+      "Name": "aura_recovery:danxia_hot_spring_stone"
+    }
+  }
+}

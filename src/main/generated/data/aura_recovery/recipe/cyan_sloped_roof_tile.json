@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "T": "aura_recovery:cyan_roof_tiles"
+  },
+  "pattern": [
+    "  T",
+    " T ",
+    "T  "
+  ],
+  "result": {
+    "count": 4,
+    "id": "aura_recovery:cyan_sloped_roof_tile"
+  }
+}

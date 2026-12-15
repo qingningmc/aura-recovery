@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "aura_recovery:diorite_bricks",
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:diorite_brick_wall"
+  }
+}

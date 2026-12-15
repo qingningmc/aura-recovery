@@ -1,0 +1,39 @@
+{
+  "multipart": [
+    {
+      "apply": { "model": "aura_recovery:block/spirit_soil_base" }
+    },
+    {
+      "when": { "north": "false" },
+      "apply": { "model": "aura_recovery:block/spirit_soil_rim_ns" }
+    },
+    {
+      "when": { "south": "false" },
+      "apply": { "model": "aura_recovery:block/spirit_soil_rim_ns", "y": 180 }
+    },
+    {
+      "when": { "west": "false" },
+      "apply": { "model": "aura_recovery:block/spirit_soil_rim_w_mid" }
+    },
+    {
+      "when": { "east": "false" },
+      "apply": { "model": "aura_recovery:block/spirit_soil_rim_w_mid", "y": 180 }
+    },
+    {
+      "when": { "west": "false", "north": "true" },
+      "apply": { "model": "aura_recovery:block/spirit_soil_rim_corner" }
+    },
+    {
+      "when": { "east": "false", "north": "true" },
+      "apply": { "model": "aura_recovery:block/spirit_soil_rim_corner", "y": 90 }
+    },
+    {
+      "when": { "east": "false", "south": "true" },
+      "apply": { "model": "aura_recovery:block/spirit_soil_rim_corner", "y": 180 }
+    },
+    {
+      "when": { "west": "false", "south": "true" },
+      "apply": { "model": "aura_recovery:block/spirit_soil_rim_corner", "y": 270 }
+    }
+  ]
+}

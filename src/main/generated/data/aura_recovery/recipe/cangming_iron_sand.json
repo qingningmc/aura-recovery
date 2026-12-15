@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:raw_iron",
+    "S": "aura_recovery:cangming_slate"
+  },
+  "pattern": [
+    "SI",
+    "IS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "aura_recovery:cangming_iron_sand"
+  }
+}

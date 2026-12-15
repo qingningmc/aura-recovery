@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "aura_recovery:alchemy_furnace",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "px": "1",
+            "py": "1",
+            "pz": "1"
+          }
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "aura_recovery:alchemy_furnace"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

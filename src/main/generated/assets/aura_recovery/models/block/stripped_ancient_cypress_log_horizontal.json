@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "aura_recovery:block/stripped_ancient_cypress_log_top",
+    "side": "aura_recovery:block/stripped_ancient_cypress_log"
+  }
+}

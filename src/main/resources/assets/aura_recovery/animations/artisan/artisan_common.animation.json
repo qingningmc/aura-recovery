@@ -1,0 +1,45 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "idle": {
+      "loop": true,
+      "animation_length": 3.0,
+      "bones": {
+        "Body": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 120) * 0.16",
+            0
+          ]
+        },
+        "HairBack": {
+          "rotation": [
+            "3 + math.sin(query.anim_time * 120) * 3",
+            0,
+            0
+          ]
+        },
+        "Skirt": {
+          "rotation": [
+            "math.sin(query.anim_time * 120) * 1.8",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "wave": {
+      "loop": false,
+      "animation_length": 1.1,
+      "bones": {
+        "Head": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 320) * 4"
+          ]
+        }
+      }
+    }
+  }
+}

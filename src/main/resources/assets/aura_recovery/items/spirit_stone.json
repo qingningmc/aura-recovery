@@ -1,0 +1,278 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "shard_mortal",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aura_recovery:item/spirit_stone_shard_mortal",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 15137013
+            }
+          ]
+        }
+      },
+      {
+        "when": "shard_spirit",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aura_recovery:item/spirit_stone_shard_spirit",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 15137013
+            }
+          ]
+        }
+      },
+      {
+        "when": "shard_earth",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aura_recovery:item/spirit_stone_shard_earth",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 15137013
+            }
+          ]
+        }
+      },
+      {
+        "when": "shard_heaven",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aura_recovery:item/spirit_stone_shard_heaven",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 15137013
+            }
+          ]
+        }
+      },
+      {
+        "when": "shard_innate",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aura_recovery:item/spirit_stone_shard_innate",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 15137013
+            }
+          ]
+        }
+      },
+      {
+        "when": "standard_mortal",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aura_recovery:item/spirit_stone_standard_mortal",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 15137013
+            }
+          ]
+        }
+      },
+      {
+        "when": "standard_spirit",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aura_recovery:item/spirit_stone_standard_spirit",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 15137013
+            }
+          ]
+        }
+      },
+      {
+        "when": "standard_earth",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aura_recovery:item/spirit_stone_standard_earth",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 15137013
+            }
+          ]
+        }
+      },
+      {
+        "when": "standard_heaven",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aura_recovery:item/spirit_stone_standard_heaven",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 15137013
+            }
+          ]
+        }
+      },
+      {
+        "when": "standard_innate",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aura_recovery:item/spirit_stone_standard_innate",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 15137013
+            }
+          ]
+        }
+      },
+      {
+        "when": "prism_mortal",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aura_recovery:item/spirit_stone_prism_mortal",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 15137013
+            }
+          ]
+        }
+      },
+      {
+        "when": "prism_spirit",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aura_recovery:item/spirit_stone_prism_spirit",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 15137013
+            }
+          ]
+        }
+      },
+      {
+        "when": "prism_earth",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aura_recovery:item/spirit_stone_prism_earth",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 15137013
+            }
+          ]
+        }
+      },
+      {
+        "when": "prism_heaven",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aura_recovery:item/spirit_stone_prism_heaven",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 15137013
+            }
+          ]
+        }
+      },
+      {
+        "when": "prism_innate",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aura_recovery:item/spirit_stone_prism_innate",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 15137013
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "aura_recovery:item/spirit_stone_standard_mortal",
+      "tints": [
+        {
+          "type": "minecraft:custom_model_data",
+          "index": 0,
+          "default": 15137013
+        }
+      ]
+    }
+  }
+}

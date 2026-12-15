@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "aura_recovery:cyan_roof_tiles",
+  "result": {
+    "count": 3,
+    "id": "aura_recovery:cyan_roof_tile_sheet"
+  }
+}

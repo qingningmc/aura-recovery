@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "minecraft:mul",
+    "argument1": "aura_recovery:taoyuan/locale_gate",
+    "argument2": "aura_recovery:taoyuan/valley_gate"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_left_open",
+  "textures": {
+    "bottom": "aura_recovery:block/spirit_willow_door_bottom",
+    "top": "aura_recovery:block/spirit_willow_door_top"
+  }
+}

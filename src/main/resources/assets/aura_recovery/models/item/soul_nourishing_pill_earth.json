@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aura_recovery:item/pill_grade_earth_back",
+    "layer1": "aura_recovery:item/soul_nourishing_pill",
+    "layer2": "aura_recovery:item/pill_grade_earth_front"
+  }
+}

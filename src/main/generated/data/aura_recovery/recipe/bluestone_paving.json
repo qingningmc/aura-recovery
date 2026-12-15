@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": "minecraft:andesite",
+    "D": "minecraft:cobbled_deepslate"
+  },
+  "pattern": [
+    "AD",
+    "DA"
+  ],
+  "result": {
+    "count": 4,
+    "id": "aura_recovery:bluestone_paving"
+  }
+}

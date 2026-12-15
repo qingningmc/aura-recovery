@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,style=black": {
+      "model": "aura_recovery:block/placed_tea_bowl_black"
+    },
+    "facing=east,style=black": {
+      "model": "aura_recovery:block/placed_tea_bowl_black",
+      "y": 90
+    },
+    "facing=south,style=black": {
+      "model": "aura_recovery:block/placed_tea_bowl_black",
+      "y": 180
+    },
+    "facing=west,style=black": {
+      "model": "aura_recovery:block/placed_tea_bowl_black",
+      "y": 270
+    },
+    "facing=north,style=hare_fur": {
+      "model": "aura_recovery:block/placed_tea_bowl_hare_fur"
+    },
+    "facing=east,style=hare_fur": {
+      "model": "aura_recovery:block/placed_tea_bowl_hare_fur",
+      "y": 90
+    },
+    "facing=south,style=hare_fur": {
+      "model": "aura_recovery:block/placed_tea_bowl_hare_fur",
+      "y": 180
+    },
+    "facing=west,style=hare_fur": {
+      "model": "aura_recovery:block/placed_tea_bowl_hare_fur",
+      "y": 270
+    },
+    "facing=north,style=yoben": {
+      "model": "aura_recovery:block/placed_tea_bowl_yoben"
+    },
+    "facing=east,style=yoben": {
+      "model": "aura_recovery:block/placed_tea_bowl_yoben",
+      "y": 90
+    },
+    "facing=south,style=yoben": {
+      "model": "aura_recovery:block/placed_tea_bowl_yoben",
+      "y": 180
+    },
+    "facing=west,style=yoben": {
+      "model": "aura_recovery:block/placed_tea_bowl_yoben",
+      "y": 270
+    }
+  }
+}

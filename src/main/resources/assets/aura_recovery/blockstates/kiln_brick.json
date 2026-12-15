@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "aura_recovery:block/kiln_brick"
+    },
+    "formed=true": {
+      "model": "aura_recovery:block/kiln_invisible"
+    }
+  }
+}

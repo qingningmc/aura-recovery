@@ -1,0 +1,39 @@
+{
+  "multipart": [
+    {
+      "apply": { "model": "aura_recovery:block/wooden_table_top" }
+    },
+    {
+      "when": { "north": "false" },
+      "apply": { "model": "aura_recovery:block/wooden_table_apron" }
+    },
+    {
+      "when": { "east": "false" },
+      "apply": { "model": "aura_recovery:block/wooden_table_apron", "y": 90 }
+    },
+    {
+      "when": { "south": "false" },
+      "apply": { "model": "aura_recovery:block/wooden_table_apron", "y": 180 }
+    },
+    {
+      "when": { "west": "false" },
+      "apply": { "model": "aura_recovery:block/wooden_table_apron", "y": 270 }
+    },
+    {
+      "when": { "leg_nw": "true" },
+      "apply": { "model": "aura_recovery:block/wooden_table_leg_nw" }
+    },
+    {
+      "when": { "leg_ne": "true" },
+      "apply": { "model": "aura_recovery:block/wooden_table_leg_nw", "y": 90 }
+    },
+    {
+      "when": { "leg_se": "true" },
+      "apply": { "model": "aura_recovery:block/wooden_table_leg_nw", "y": 180 }
+    },
+    {
+      "when": { "leg_sw": "true" },
+      "apply": { "model": "aura_recovery:block/wooden_table_leg_nw", "y": 270 }
+    }
+  ]
+}

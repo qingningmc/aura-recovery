@@ -1,0 +1,161 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "aura_recovery:block/quenching_pool_bottom"
+      }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "aura_recovery:block/quenching_pool_wall_n"
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "aura_recovery:block/quenching_pool_wall_n",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "aura_recovery:block/quenching_pool_wall_n",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "aura_recovery:block/quenching_pool_wall_n",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "aura_recovery:block/quenching_pool_wall_n_ext_w"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "aura_recovery:block/quenching_pool_wall_n_ext_e"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "aura_recovery:block/quenching_pool_wall_n_ext_w",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "aura_recovery:block/quenching_pool_wall_n_ext_e",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "aura_recovery:block/quenching_pool_wall_n_ext_w",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "aura_recovery:block/quenching_pool_wall_n_ext_e",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "aura_recovery:block/quenching_pool_wall_n_ext_w",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "aura_recovery:block/quenching_pool_wall_n_ext_e",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "aura_recovery:block/quenching_pool_corner_nw"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "aura_recovery:block/quenching_pool_corner_nw",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "aura_recovery:block/quenching_pool_corner_nw",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "aura_recovery:block/quenching_pool_corner_nw",
+        "y": 270
+      }
+    }
+  ]
+}

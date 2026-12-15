@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "all": "aura_recovery:block/azure_cliff_stele",
+    "particle": "aura_recovery:block/azure_cliff_stele"
+  },
+  "elements": [
+    {
+      "from": [2, 0, 5],
+      "to": [14, 16, 11],
+      "faces": {
+        "north": { "texture": "#all" },
+        "east":  { "texture": "#all" },
+        "south": { "texture": "#all" },
+        "west":  { "texture": "#all" },
+        "up":    { "texture": "#all" },
+        "down":  { "texture": "#all" }
+      }
+    }
+  ]
+}

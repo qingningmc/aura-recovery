@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "aura_recovery:block/spirit_willow_planks"
+  }
+}

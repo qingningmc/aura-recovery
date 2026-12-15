@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "aura_recovery:block/crimson_maple_log_top",
+    "side": "aura_recovery:block/crimson_maple_log"
+  }
+}

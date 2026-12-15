@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 638192447,
+    "separation": 7,
+    "spacing": 16
+  },
+  "structures": [
+    {
+      "structure": "aura_recovery:sealed_vein_chamber",
+      "weight": 1
+    }
+  ]
+}

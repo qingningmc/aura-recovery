@@ -1,0 +1,72 @@
+{
+  "type": "minecraft:tree",
+  "config": {
+    "decorators": [
+      {
+        "type": "aura_recovery:resin_hollow",
+        "probability": 0.62
+      }
+    ],
+    "dirt_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:dirt"
+      }
+    },
+    "foliage_placer": {
+      "type": "aura_recovery:cloud_pad_foliage",
+      "edge_fray": 0.28,
+      "hanging_chance": 0.15,
+      "height": 2,
+      "offset": 0,
+      "radius": 3
+    },
+    "foliage_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "aura_recovery:crimson_maple_leaves",
+        "Properties": {
+          "distance": "7",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      }
+    },
+    "force_dirt": false,
+    "ignore_vines": true,
+    "minimum_size": {
+      "type": "minecraft:two_layers_feature_size",
+      "limit": 1,
+      "lower_size": 0,
+      "upper_size": 2
+    },
+    "trunk_placer": {
+      "type": "aura_recovery:oriental_gnarled_trunk",
+      "base_height": 5,
+      "branch_count": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 5,
+        "min_inclusive": 3
+      },
+      "branch_length": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 5,
+        "min_inclusive": 3
+      },
+      "droop_tip": false,
+      "height_rand_a": 2,
+      "height_rand_b": 1,
+      "lean_strength": 0.7,
+      "root_flare": true
+    },
+    "trunk_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "aura_recovery:crimson_maple_log",
+        "Properties": {
+          "axis": "y"
+        }
+      }
+    }
+  }
+}

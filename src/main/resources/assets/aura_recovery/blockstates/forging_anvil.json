@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,has_item=false": {
+      "model": "aura_recovery:block/forging_anvil"
+    },
+    "facing=north,has_item=true": {
+      "model": "aura_recovery:block/forging_anvil"
+    },
+    "facing=east,has_item=false": {
+      "model": "aura_recovery:block/forging_anvil",
+      "y": 90
+    },
+    "facing=east,has_item=true": {
+      "model": "aura_recovery:block/forging_anvil",
+      "y": 90
+    },
+    "facing=south,has_item=false": {
+      "model": "aura_recovery:block/forging_anvil",
+      "y": 180
+    },
+    "facing=south,has_item=true": {
+      "model": "aura_recovery:block/forging_anvil",
+      "y": 180
+    },
+    "facing=west,has_item=false": {
+      "model": "aura_recovery:block/forging_anvil",
+      "y": 270
+    },
+    "facing=west,has_item=true": {
+      "model": "aura_recovery:block/forging_anvil",
+      "y": 270
+    }
+  }
+}

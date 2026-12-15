@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "L": "aura_recovery:rock_lizard_scale",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    " S ",
+    "CLC",
+    " L "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:fire_scale_charm"
+  }
+}

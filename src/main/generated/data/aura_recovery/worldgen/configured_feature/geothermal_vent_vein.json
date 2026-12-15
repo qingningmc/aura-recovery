@@ -1,0 +1,8 @@
+{
+  "type": "aura_recovery:surface_spot",
+  "config": {
+    "state": {
+      "Name": "aura_recovery:geothermal_vent"
+    }
+  }
+}

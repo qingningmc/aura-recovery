@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "aura_recovery:block/talisman_desk",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "aura_recovery:block/talisman_desk",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "aura_recovery:block/talisman_desk"
+    },
+    "facing=west": {
+      "model": "aura_recovery:block/talisman_desk",
+      "y": 90
+    }
+  }
+}

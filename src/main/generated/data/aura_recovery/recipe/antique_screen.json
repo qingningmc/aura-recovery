@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:painting",
+    "G": "minecraft:gold_ingot",
+    "L": "aura_recovery:peach_log",
+    "P": "aura_recovery:peach_planks"
+  },
+  "pattern": [
+    "PGP",
+    "PAP",
+    "L L"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:antique_screen"
+  }
+}

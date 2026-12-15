@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:stone_bricks",
+    "C": "aura_recovery:cinnabar_ink",
+    "G": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "BGB",
+    "GCG",
+    "BGB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:array_core"
+  }
+}

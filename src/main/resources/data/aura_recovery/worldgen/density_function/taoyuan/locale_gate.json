@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:mul",
+  "argument1": "aura_recovery:taoyuan/continents_gate",
+  "argument2": "aura_recovery:taoyuan/erosion_gate"
+}

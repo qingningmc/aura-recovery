@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "aura_recovery:azure_cliff_sword_grave",
+    "minecraft:jagged_peaks",
+    "minecraft:stony_peaks",
+    "minecraft:frozen_peaks",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "aura_recovery:cangming_slate",
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:chiseled_cangming_slate_bricks"
+  }
+}

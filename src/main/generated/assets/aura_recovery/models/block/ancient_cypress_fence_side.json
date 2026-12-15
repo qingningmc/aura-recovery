@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_side",
+  "textures": {
+    "texture": "aura_recovery:block/ancient_cypress_planks"
+  }
+}

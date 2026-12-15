@@ -1,0 +1,5 @@
+{
+  "type": "aura_recovery:fox_fur_lining",
+  "base": "#minecraft:trimmable_armor",
+  "addition": "aura_recovery:fox_pelt_tuft"
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "fruit_age=0": {
+      "model": "aura_recovery:block/jade_fruit_leaves_0"
+    },
+    "fruit_age=1": {
+      "model": "aura_recovery:block/jade_fruit_leaves_1"
+    },
+    "fruit_age=2": {
+      "model": "aura_recovery:block/jade_fruit_leaves_2"
+    }
+  }
+}

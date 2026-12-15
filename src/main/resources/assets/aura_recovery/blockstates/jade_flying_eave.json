@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "aura_recovery:block/jade_flying_eave"
+    },
+    "facing=east": {
+      "model": "aura_recovery:block/jade_flying_eave",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "aura_recovery:block/jade_flying_eave",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "aura_recovery:block/jade_flying_eave",
+      "y": 270
+    }
+  }
+}

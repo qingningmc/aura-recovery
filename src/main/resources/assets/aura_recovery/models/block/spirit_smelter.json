@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "aura_recovery:block/spirit_smelter_top",
+    "front": "aura_recovery:block/spirit_smelter_front",
+    "side": "aura_recovery:block/spirit_smelter_side"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "aura_recovery:block/ghost_lamp_mushroom"
+  }
+}

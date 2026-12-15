@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "aura_recovery:jade_bamboo",
+    "M": "aura_recovery:mossy_spirit_stone"
+  },
+  "pattern": [
+    " B ",
+    "B B",
+    "MMM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:bamboo_shishi_odoshi"
+  }
+}

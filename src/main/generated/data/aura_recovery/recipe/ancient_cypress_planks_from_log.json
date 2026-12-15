@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "aura_recovery:ancient_cypress_log"
+  ],
+  "result": {
+    "count": 4,
+    "id": "aura_recovery:ancient_cypress_planks"
+  }
+}

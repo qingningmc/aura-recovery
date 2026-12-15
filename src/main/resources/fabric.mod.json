@@ -1,0 +1,44 @@
+{
+	"schemaVersion": 1,
+	"id": "aura_recovery",
+	"version": "${version}",
+	"name": "Aura_Recovery",
+	"description": "灵气复苏...天下生灵皆受其幸，修仙，成道！",
+	"authors": [
+		"Qingningmc"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/aura_recovery/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.qingning.aura_recovery.Aura_Recovery"
+		],
+		"fabric-datagen": [
+
+			"com.qingning.aura_recovery.Aura_RecoveryDataGenerator"
+		],
+		"client": [
+			"com.qingning.aura_recovery.Aura_Recoveryclient"
+		],
+
+		"terrablender": [
+			"com.qingning.aura_recovery.world.biome.ModTerraBlenderAPI"
+		]
+
+	},
+	"mixins": [
+		"aura_recovery.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.18.6",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*",
+		"terrablender": "*"
+	}
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "aura_recovery:peach_planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "PSP",
+    "S S",
+    "PSP"
+  ],
+  "result": {
+    "count": 8,
+    "id": "aura_recovery:peach_lattice_window"
+  }
+}

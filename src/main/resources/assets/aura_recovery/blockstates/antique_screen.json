@@ -1,0 +1,24 @@
+{
+  "multipart": [
+    {
+      "when": { "facing": "north", "col": "1", "row": "0" },
+      "apply": { "model": "aura_recovery:block/antique_screen" }
+    },
+    {
+      "when": { "facing": "east", "col": "1", "row": "0" },
+      "apply": { "model": "aura_recovery:block/antique_screen", "y": 90 }
+    },
+    {
+      "when": { "facing": "south", "col": "1", "row": "0" },
+      "apply": { "model": "aura_recovery:block/antique_screen", "y": 180 }
+    },
+    {
+      "when": { "facing": "west", "col": "1", "row": "0" },
+      "apply": { "model": "aura_recovery:block/antique_screen", "y": 270 }
+    },
+    {
+      "when": { "OR": [ { "col": "0" }, { "col": "2" }, { "row": "1" } ] },
+      "apply": { "model": "aura_recovery:block/antique_screen_part" }
+    }
+  ]
+}

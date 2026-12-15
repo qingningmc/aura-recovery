@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "aura_recovery:block/peach_planks",
+    "side": "aura_recovery:block/peach_planks",
+    "top": "aura_recovery:block/peach_planks"
+  }
+}

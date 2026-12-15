@@ -1,0 +1,64 @@
+{
+  "textures": {
+    "particle": "aura_recovery:block/study_ornaments",
+    "0": "aura_recovery:block/study_ornaments"
+  },
+  "display": {
+    "gui": { "rotation": [30, 225, 0], "translation": [0, 2.6, 0], "scale": [1.25, 1.25, 1.25] },
+    "ground": { "translation": [0, 3, 0], "scale": [0.68, 0.68, 0.68] },
+    "fixed": { "translation": [0, 2.5, 0], "scale": [0.98, 0.98, 0.98] },
+    "thirdperson_righthand": { "rotation": [65, 45, 0], "translation": [0, 3.0, 1.0], "scale": [0.72, 0.72, 0.72] },
+    "firstperson_righthand": { "rotation": [0, 45, 0], "translation": [0, 3.2, 0], "scale": [0.78, 0.78, 0.78] }
+  },
+  "elements": [
+    {
+      "name": "unrolled_page_sheet",
+      "from": [5.4, 0.0, 6.8],
+      "to": [10.6, 0.3, 11.2],
+      "faces": {
+        "up":    {"uv": [1, 9, 9, 15], "texture": "#0"},
+        "north": {"uv": [0, 8, 8, 9], "texture": "#0"},
+        "south": {"uv": [0, 8, 8, 9], "texture": "#0"},
+        "west":  {"uv": [0, 8, 6, 9], "texture": "#0"},
+        "east":  {"uv": [0, 8, 6, 9], "texture": "#0"}
+      }
+    },
+    {
+      "name": "front_roller_rod",
+      "from": [5.0, 0.0, 10.9],
+      "to": [11.0, 0.65, 11.55],
+      "faces": {
+        "up":    {"uv": [13, 8, 16, 15], "texture": "#0"},
+        "north": {"uv": [13, 8, 16, 10], "texture": "#0"},
+        "south": {"uv": [13, 8, 16, 10], "texture": "#0"},
+        "west":  {"uv": [13, 8, 15, 10], "texture": "#0"},
+        "east":  {"uv": [13, 8, 15, 10], "texture": "#0"}
+      }
+    },
+    {
+      "name": "rolled_scroll_bottom_l",
+      "from": [5.3, 0.0, 5.1],
+      "to": [10.7, 1.4, 6.7],
+      "faces": {
+        "up":    {"uv": [10, 8, 13, 15], "texture": "#0"},
+        "north": {"uv": [10, 8, 13, 12], "texture": "#0"},
+        "south": {"uv": [0, 8, 9, 11], "texture": "#0"},
+        "west":  {"uv": [13, 8, 16, 12], "texture": "#0"},
+        "east":  {"uv": [13, 8, 16, 12], "texture": "#0"}
+      }
+    },
+    {
+      "name": "rolled_scroll_top",
+      "from": [5.7, 1.35, 5.25],
+      "to": [10.5, 2.65, 6.65],
+      "rotation": {"angle": -11.25, "axis": "y", "origin": [8.1, 2.0, 5.95]},
+      "faces": {
+        "up":    {"uv": [0, 9, 9, 12], "texture": "#0"},
+        "north": {"uv": [0, 9, 9, 12], "texture": "#0"},
+        "south": {"uv": [10, 8, 13, 14], "texture": "#0"},
+        "west":  {"uv": [13, 8, 16, 12], "texture": "#0"},
+        "east":  {"uv": [13, 8, 16, 12], "texture": "#0"}
+      }
+    }
+  ]
+}

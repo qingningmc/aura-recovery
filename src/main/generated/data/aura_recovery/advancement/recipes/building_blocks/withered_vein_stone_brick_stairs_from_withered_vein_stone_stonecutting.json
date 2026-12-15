@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "aura_recovery:withered_vein_stone_brick_stairs_from_withered_vein_stone_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_withered_vein_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "aura_recovery:withered_vein_stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_withered_vein_stone"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "aura_recovery:withered_vein_stone_brick_stairs_from_withered_vein_stone_stonecutting"
+    ]
+  }
+}

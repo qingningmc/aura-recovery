@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "group": "cooked_venison",
+  "ingredient": "aura_recovery:raw_venison",
+  "result": {
+    "id": "aura_recovery:cooked_venison"
+  }
+}

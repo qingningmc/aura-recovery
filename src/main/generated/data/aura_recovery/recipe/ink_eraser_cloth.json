@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:paper"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:ink_eraser_cloth"
+  }
+}

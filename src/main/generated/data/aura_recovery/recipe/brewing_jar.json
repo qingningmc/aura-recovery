@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:brick",
+    "R": "minecraft:red_wool"
+  },
+  "pattern": [
+    " R ",
+    "B B",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:brewing_jar"
+  }
+}

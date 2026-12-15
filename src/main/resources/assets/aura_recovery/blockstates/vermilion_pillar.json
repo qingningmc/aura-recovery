@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=single": {
+      "model": "aura_recovery:block/vermilion_pillar_single"
+    },
+    "part=bottom": {
+      "model": "aura_recovery:block/vermilion_pillar_bottom"
+    },
+    "part=middle": {
+      "model": "aura_recovery:block/vermilion_pillar_middle"
+    },
+    "part=top": {
+      "model": "aura_recovery:block/vermilion_pillar_top"
+    }
+  }
+}

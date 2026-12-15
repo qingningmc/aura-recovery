@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "aura_recovery:ink_bamboo_sap",
+    "aura_recovery:jade_bamboo"
+  ],
+  "result": {
+    "count": 2,
+    "id": "aura_recovery:bamboo_tea_powder"
+  }
+}

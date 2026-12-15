@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ghost_lamp_spore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "aura_recovery:ghost_lamp_spore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "aura_recovery:ghost_incense_powder"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ghost_lamp_spore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "aura_recovery:ghost_incense_powder"
+    ]
+  }
+}

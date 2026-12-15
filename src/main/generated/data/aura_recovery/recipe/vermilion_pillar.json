@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": "minecraft:red_dye",
+    "L": "aura_recovery:peach_log"
+  },
+  "pattern": [
+    " L ",
+    "LDL",
+    " L "
+  ],
+  "result": {
+    "count": 4,
+    "id": "aura_recovery:vermilion_pillar"
+  }
+}

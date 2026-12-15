@@ -1,0 +1,6 @@
+// 1.21.11	-999999999-01-01T00:00:00	Aura_Recovery/Tags for minecraft:item
+5f60c90e5cebc541512cce8cab9223329fd9e692 data/aura_recovery/tags/item/spirit_item.json
+899e6f4d5de9a75533065f1d7d04e30b9920dcab data/minecraft/tags/item/flowers.json
+f154c08efa44910edd31895c865e6814a57eaa79 data/minecraft/tags/item/leaves.json
+85127b390664984d830aac6e12447d37ec2fca90 data/minecraft/tags/item/logs_that_burn.json
+66227b9a7c1f043e60d5b22ec78f8fcae1bb2a6c data/minecraft/tags/item/planks.json

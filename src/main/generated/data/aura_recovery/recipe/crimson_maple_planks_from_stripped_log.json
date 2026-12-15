@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "aura_recovery:stripped_crimson_maple_log"
+  ],
+  "result": {
+    "count": 4,
+    "id": "aura_recovery:crimson_maple_planks"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_fence_gate",
+  "textures": {
+    "texture": "aura_recovery:block/crimson_maple_planks"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "aura_recovery:gold_glazed_tiles"
+  },
+  "pattern": [
+    "TT",
+    "T ",
+    "TT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:gold_roof_finial"
+  }
+}

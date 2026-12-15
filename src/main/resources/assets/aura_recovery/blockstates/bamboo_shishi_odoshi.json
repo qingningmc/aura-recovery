@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,tipped=false": {
+      "model": "aura_recovery:block/bamboo_shishi_odoshi",
+      "y": 0
+    },
+    "facing=north,tipped=true": {
+      "model": "aura_recovery:block/bamboo_shishi_odoshi_tipped",
+      "y": 0
+    },
+    "facing=east,tipped=false": {
+      "model": "aura_recovery:block/bamboo_shishi_odoshi",
+      "y": 90
+    },
+    "facing=east,tipped=true": {
+      "model": "aura_recovery:block/bamboo_shishi_odoshi_tipped",
+      "y": 90
+    },
+    "facing=south,tipped=false": {
+      "model": "aura_recovery:block/bamboo_shishi_odoshi",
+      "y": 180
+    },
+    "facing=south,tipped=true": {
+      "model": "aura_recovery:block/bamboo_shishi_odoshi_tipped",
+      "y": 180
+    },
+    "facing=west,tipped=false": {
+      "model": "aura_recovery:block/bamboo_shishi_odoshi",
+      "y": 270
+    },
+    "facing=west,tipped=true": {
+      "model": "aura_recovery:block/bamboo_shishi_odoshi_tipped",
+      "y": 270
+    }
+  }
+}

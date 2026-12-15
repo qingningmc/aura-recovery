@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "aura_recovery:block/crimson_maple_slab"
+    },
+    "type=double": {
+      "model": "aura_recovery:block/crimson_maple_planks"
+    },
+    "type=top": {
+      "model": "aura_recovery:block/crimson_maple_slab_top"
+    }
+  }
+}

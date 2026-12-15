@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "aura_recovery:andesite_bricks",
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:andesite_brick_stairs"
+  }
+}

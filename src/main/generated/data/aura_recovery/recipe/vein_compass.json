@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "minecraft:compass",
+    "I": "minecraft:iron_ingot",
+    "S": "aura_recovery:spirit_stone"
+  },
+  "pattern": [
+    " S ",
+    "ICI",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:vein_compass"
+  }
+}

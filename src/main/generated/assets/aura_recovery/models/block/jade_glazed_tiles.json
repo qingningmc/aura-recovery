@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "aura_recovery:block/jade_glazed_tiles"
+  }
+}

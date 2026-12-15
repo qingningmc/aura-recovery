@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "aura_recovery:block/spirit_lotus"
+      },
+      {
+        "model": "aura_recovery:block/spirit_lotus",
+        "y": 90
+      },
+      {
+        "model": "aura_recovery:block/spirit_lotus",
+        "y": 180
+      },
+      {
+        "model": "aura_recovery:block/spirit_lotus",
+        "y": 270
+      }
+    ]
+  }
+}

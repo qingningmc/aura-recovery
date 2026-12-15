@@ -1,0 +1,122 @@
+{
+  "textures": {
+    "particle": "aura_recovery:block/tabletop_ornaments",
+    "0": "aura_recovery:block/tabletop_ornaments"
+  },
+  "display": {
+    "gui": { "rotation": [30, 225, 0], "translation": [2.2, 2.5, 0], "scale": [1.15, 1.15, 1.15] },
+    "ground": { "translation": [2, 3, 2], "scale": [0.55, 0.55, 0.55] },
+    "fixed": { "translation": [2.5, 2.5, 0], "scale": [0.9, 0.9, 0.9] },
+    "thirdperson_righthand": { "rotation": [65, 45, 0], "translation": [1.5, 3.0, 1.5], "scale": [0.65, 0.65, 0.65] },
+    "firstperson_righthand": { "rotation": [0, 45, 0], "translation": [2.0, 3.2, 0], "scale": [0.7, 0.7, 0.7] }
+  },
+  "elements": [
+    {
+      "name": "talisman_paper",
+      "from": [1.2, 0.0, 3.6],
+      "to": [4.4, 0.25, 7.3],
+      "faces": {
+        "up":    {"uv": [0, 0, 4, 5], "texture": "#0"},
+        "north": {"uv": [0, 0, 4, 1], "texture": "#0"},
+        "south": {"uv": [0, 0, 4, 1], "texture": "#0"},
+        "west":  {"uv": [0, 0, 4, 1], "texture": "#0"},
+        "east":  {"uv": [0, 0, 4, 1], "texture": "#0"}
+      }
+    },
+    {
+      "name": "jade_paperweight",
+      "from": [1.4, 0.25, 3.8],
+      "to": [4.1, 0.65, 4.4],
+      "faces": {
+        "up":    {"uv": [4, 0, 7, 1], "texture": "#0"},
+        "north": {"uv": [4, 0, 7, 1], "texture": "#0"},
+        "south": {"uv": [4, 0, 7, 1], "texture": "#0"},
+        "west":  {"uv": [4, 0, 5, 1], "texture": "#0"},
+        "east":  {"uv": [4, 0, 5, 1], "texture": "#0"}
+      }
+    },
+    {
+      "name": "inkstone_base",
+      "from": [4.8, 0.0, 4.2],
+      "to": [7.3, 0.7, 7.1],
+      "faces": {
+        "up":    {"uv": [0, 5, 4, 9], "texture": "#0"},
+        "north": {"uv": [0, 9, 4, 10], "texture": "#0"},
+        "south": {"uv": [0, 9, 4, 10], "texture": "#0"},
+        "west":  {"uv": [0, 9, 4, 10], "texture": "#0"},
+        "east":  {"uv": [0, 9, 4, 10], "texture": "#0"}
+      }
+    },
+    {
+      "name": "brush_rack_base",
+      "from": [1.2, 0.0, 1.0],
+      "to": [6.8, 0.5, 2.4],
+      "faces": {
+        "up":    {"uv": [8, 0, 14, 2], "texture": "#0"},
+        "north": {"uv": [8, 0, 14, 1], "texture": "#0"},
+        "south": {"uv": [8, 0, 14, 1], "texture": "#0"},
+        "west":  {"uv": [8, 0, 10, 1], "texture": "#0"},
+        "east":  {"uv": [8, 0, 10, 1], "texture": "#0"}
+      }
+    },
+    {
+      "name": "brush_rack_post_l",
+      "from": [1.6, 0.5, 1.35],
+      "to": [2.2, 5.2, 2.05],
+      "faces": {
+        "north": {"uv": [8, 2, 9, 7], "texture": "#0"},
+        "south": {"uv": [8, 2, 9, 7], "texture": "#0"},
+        "west":  {"uv": [8, 2, 9, 7], "texture": "#0"},
+        "east":  {"uv": [8, 2, 9, 7], "texture": "#0"},
+        "up":    {"uv": [8, 2, 9, 3], "texture": "#0"}
+      }
+    },
+    {
+      "name": "brush_rack_post_r",
+      "from": [5.8, 0.5, 1.35],
+      "to": [6.4, 5.2, 2.05],
+      "faces": {
+        "north": {"uv": [8, 2, 9, 7], "texture": "#0"},
+        "south": {"uv": [8, 2, 9, 7], "texture": "#0"},
+        "west":  {"uv": [8, 2, 9, 7], "texture": "#0"},
+        "east":  {"uv": [8, 2, 9, 7], "texture": "#0"},
+        "up":    {"uv": [8, 2, 9, 3], "texture": "#0"}
+      }
+    },
+    {
+      "name": "brush_rack_top_bar",
+      "from": [1.1, 4.9, 1.25],
+      "to": [6.9, 5.6, 2.15],
+      "faces": {
+        "up":    {"uv": [8, 0, 14, 1], "texture": "#0"},
+        "down":  {"uv": [8, 0, 14, 1], "texture": "#0"},
+        "north": {"uv": [8, 0, 14, 1], "texture": "#0"},
+        "south": {"uv": [8, 0, 14, 1], "texture": "#0"},
+        "west":  {"uv": [8, 0, 9, 1], "texture": "#0"},
+        "east":  {"uv": [8, 0, 9, 1], "texture": "#0"}
+      }
+    },
+    {
+      "name": "hanging_brush_1",
+      "from": [3.0, 1.4, 1.5],
+      "to": [3.5, 4.9, 1.9],
+      "faces": {
+        "north": {"uv": [10, 2, 11, 7], "texture": "#0"},
+        "south": {"uv": [10, 2, 11, 7], "texture": "#0"},
+        "west":  {"uv": [10, 2, 11, 7], "texture": "#0"},
+        "east":  {"uv": [10, 2, 11, 7], "texture": "#0"}
+      }
+    },
+    {
+      "name": "hanging_brush_2",
+      "from": [4.4, 1.7, 1.5],
+      "to": [4.9, 4.9, 1.9],
+      "faces": {
+        "north": {"uv": [10, 2, 11, 7], "texture": "#0"},
+        "south": {"uv": [10, 2, 11, 7], "texture": "#0"},
+        "west":  {"uv": [10, 2, 11, 7], "texture": "#0"},
+        "east":  {"uv": [10, 2, 11, 7], "texture": "#0"}
+      }
+    }
+  ]
+}

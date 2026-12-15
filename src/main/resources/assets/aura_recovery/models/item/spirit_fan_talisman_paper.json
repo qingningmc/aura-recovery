@@ -1,0 +1,7 @@
+{
+  "parent": "aura_recovery:item/spirit_fan",
+  "textures": {
+    "0": "aura_recovery:item/spirit_fan_talisman_3d",
+    "particle": "aura_recovery:item/spirit_fan_talisman_3d"
+  }
+}

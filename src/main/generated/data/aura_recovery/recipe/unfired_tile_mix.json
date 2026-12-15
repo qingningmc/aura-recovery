@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:clay_ball",
+    "D": "minecraft:coarse_dirt"
+  },
+  "pattern": [
+    "CD",
+    "DC"
+  ],
+  "result": {
+    "count": 4,
+    "id": "aura_recovery:unfired_tile_mix"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "aura_recovery:sealed_vein_chamber",
+  "biomes": "#aura_recovery:has_structure/sealed_vein_chamber",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin"
+}

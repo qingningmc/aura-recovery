@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "aura_recovery:block/dried_spring_eye_top",
+    "bottom": "aura_recovery:block/withered_vein_stone",
+    "side": "aura_recovery:block/withered_vein_stone"
+  }
+}

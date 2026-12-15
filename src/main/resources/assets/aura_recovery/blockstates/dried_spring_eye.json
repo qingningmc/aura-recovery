@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "water_level=0":  { "model": "aura_recovery:block/dried_spring_eye_dormant" },
+    "water_level=1":  { "model": "aura_recovery:block/dried_spring_eye_active" },
+    "water_level=2":  { "model": "aura_recovery:block/dried_spring_eye_active" },
+    "water_level=3":  { "model": "aura_recovery:block/dried_spring_eye_active" },
+    "water_level=4":  { "model": "aura_recovery:block/dried_spring_eye_active" },
+    "water_level=5":  { "model": "aura_recovery:block/dried_spring_eye_active" },
+    "water_level=6":  { "model": "aura_recovery:block/dried_spring_eye_active" },
+    "water_level=7":  { "model": "aura_recovery:block/dried_spring_eye_active" },
+    "water_level=8":  { "model": "aura_recovery:block/dried_spring_eye_active" },
+    "water_level=9":  { "model": "aura_recovery:block/dried_spring_eye_active" },
+    "water_level=10": { "model": "aura_recovery:block/dried_spring_eye_active" },
+    "water_level=11": { "model": "aura_recovery:block/dried_spring_eye_active" },
+    "water_level=12": { "model": "aura_recovery:block/dried_spring_eye_active" },
+    "water_level=13": { "model": "aura_recovery:block/dried_spring_eye_active" },
+    "water_level=14": { "model": "aura_recovery:block/dried_spring_eye_active" },
+    "water_level=15": { "model": "aura_recovery:block/dried_spring_eye_active" }
+  }
+}

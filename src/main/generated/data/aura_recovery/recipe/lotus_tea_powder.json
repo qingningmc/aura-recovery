@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "aura_recovery:night_lotus_dew",
+    "aura_recovery:clear_heart_orchid"
+  ],
+  "result": {
+    "count": 2,
+    "id": "aura_recovery:lotus_tea_powder"
+  }
+}

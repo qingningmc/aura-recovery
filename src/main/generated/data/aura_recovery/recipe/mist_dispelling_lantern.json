@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "aura_recovery:ghost_lamp_spore",
+    "P": "aura_recovery:ancient_cypress_planks",
+    "S": "aura_recovery:frost_sha_stone"
+  },
+  "pattern": [
+    " P ",
+    "PGP",
+    " S "
+  ],
+  "result": {
+    "count": 2,
+    "id": "aura_recovery:mist_dispelling_lantern"
+  }
+}

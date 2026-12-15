@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "aura_recovery:block/mossy_spirit_stone"
+      },
+      {
+        "model": "aura_recovery:block/mossy_spirit_stone",
+        "y": 90
+      },
+      {
+        "model": "aura_recovery:block/mossy_spirit_stone",
+        "y": 180
+      },
+      {
+        "model": "aura_recovery:block/mossy_spirit_stone",
+        "y": 270
+      }
+    ]
+  }
+}

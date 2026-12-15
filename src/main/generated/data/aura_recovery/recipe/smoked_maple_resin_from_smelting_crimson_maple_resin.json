@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "group": "incense_smoke",
+  "ingredient": "aura_recovery:crimson_maple_resin",
+  "result": {
+    "id": "aura_recovery:smoked_maple_resin"
+  }
+}

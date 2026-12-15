@@ -1,0 +1,20 @@
+{
+  "values": [
+    "#minecraft:is_mountain",
+    "#minecraft:is_hill",
+    "#minecraft:is_forest",
+    "#minecraft:is_taiga",
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves",
+    "minecraft:meadow",
+    "minecraft:cherry_grove",
+    "minecraft:stony_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:frozen_peaks",
+    "minecraft:snowy_slopes",
+    "minecraft:grove",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:windswept_forest"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "aura_recovery:block/spirit_wood_slab"
+    },
+    "type=double": {
+      "model": "aura_recovery:block/spirit_planks"
+    },
+    "type=top": {
+      "model": "aura_recovery:block/spirit_wood_slab_top"
+    }
+  }
+}

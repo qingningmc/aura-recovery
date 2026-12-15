@@ -1,0 +1,56 @@
+{
+  "id": "heavy_cleave",
+  "loop": false,
+  "upperBodyOnly": false,
+  "blendInTicks": 2.0,
+  "blendOutTicks": 4.0,
+  "keyframes": [
+    {
+      "durationTicks": 7,
+      "easing": "ease_out",
+      "events": ["sound_sword_chime"],
+      "bones": {
+        "pelvis": { "rot": [-6.0, -12.0, 0.0], "pos": [0.0, 0.5, 0.0] },
+        "chest": { "rot": [-18.0, -16.0, 0.0] },
+        "right_upper_arm": { "rot": [-155.0, -12.0, 10.0] },
+        "right_forearm": { "rot": [-38.0, 0.0, 0.0] },
+        "left_upper_arm": { "rot": [-148.0, 18.0, -10.0] },
+        "left_forearm": { "rot": [-42.0, 0.0, 0.0] },
+        "right_thigh": { "rot": [-22.0, 0.0, 0.0] },
+        "right_shin": { "rot": [32.0, 0.0, 0.0] },
+        "left_thigh": { "rot": [18.0, 0.0, 0.0] },
+        "left_shin": { "rot": [18.0, 0.0, 0.0] }
+      }
+    },
+    {
+      "durationTicks": 4,
+      "easing": "snap",
+      "events": ["sound_heavy_impact", "particle_aura_burst", "combat_hit_window"],
+      "bones": {
+        "pelvis": { "rot": [10.0, 18.0, 0.0], "pos": [0.0, 1.8, 0.0] },
+        "chest": { "rot": [26.0, 22.0, 0.0] },
+        "right_upper_arm": { "rot": [-22.0, 22.0, 12.0] },
+        "right_forearm": { "rot": [-16.0, 0.0, 0.0] },
+        "right_hand_item": { "rot": [32.0, 0.0, 0.0] },
+        "left_upper_arm": { "rot": [-26.0, -14.0, -12.0] },
+        "left_forearm": { "rot": [-24.0, 0.0, 0.0] },
+        "right_thigh": { "rot": [-42.0, 0.0, 0.0] },
+        "right_shin": { "rot": [52.0, 0.0, 0.0] },
+        "left_thigh": { "rot": [36.0, 0.0, 0.0] },
+        "left_shin": { "rot": [26.0, 0.0, 0.0] }
+      }
+    },
+    {
+      "durationTicks": 6,
+      "easing": "ease_out",
+      "bones": {
+        "pelvis": { "rot": [4.0, 6.0, 0.0], "pos": [0.0, 0.6, 0.0] },
+        "chest": { "rot": [10.0, 8.0, 0.0] },
+        "right_upper_arm": { "rot": [-30.0, 10.0, 8.0] },
+        "right_forearm": { "rot": [-24.0, 0.0, 0.0] },
+        "left_upper_arm": { "rot": [-18.0, 0.0, -8.0] },
+        "left_forearm": { "rot": [-24.0, 0.0, 0.0] }
+      }
+    }
+  ]
+}

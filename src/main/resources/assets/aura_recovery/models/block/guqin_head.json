@@ -1,0 +1,100 @@
+{
+  "textures": {
+    "particle": "aura_recovery:block/guqin_model",
+    "0": "aura_recovery:block/guqin_model"
+  },
+  "elements": [
+    {
+      "name": "soundboard_head",
+      "from": [0.0, 1.0, 3.6],
+      "to": [9.0, 3.1, 12.4],
+      "faces": {
+        "up":    {"uv": [0, 0, 9, 8], "texture": "#0"},
+        "down":  {"uv": [0, 8, 9, 16], "texture": "#0"},
+        "north": {"uv": [0, 8, 9, 10], "texture": "#0"},
+        "south": {"uv": [0, 8, 9, 10], "texture": "#0"}
+      }
+    },
+    {
+      "name": "zhongni_waist_indent",
+      "from": [9.0, 1.0, 4.1],
+      "to": [11.5, 3.1, 11.9],
+      "faces": {
+        "up":    {"uv": [9, 0, 11.5, 8], "texture": "#0"},
+        "down":  {"uv": [9, 8, 11.5, 16], "texture": "#0"},
+        "north": {"uv": [9, 8, 11.5, 10], "texture": "#0"},
+        "south": {"uv": [9, 8, 11.5, 10], "texture": "#0"},
+        "east":  {"uv": [0, 8, 8, 10], "texture": "#0"},
+        "west":  {"uv": [0, 8, 8, 10], "texture": "#0"}
+      }
+    },
+    {
+      "name": "head_shoulder",
+      "from": [11.5, 1.0, 3.5],
+      "to": [15.0, 3.2, 12.5],
+      "faces": {
+        "up":    {"uv": [11.5, 0, 15, 8], "texture": "#0"},
+        "down":  {"uv": [11.5, 8, 15, 16], "texture": "#0"},
+        "north": {"uv": [11.5, 8, 15, 10], "texture": "#0"},
+        "south": {"uv": [11.5, 8, 15, 10], "texture": "#0"},
+        "east":  {"uv": [0, 8, 9, 10], "texture": "#0"},
+        "west":  {"uv": [0, 8, 9, 10], "texture": "#0"}
+      }
+    },
+    {
+      "name": "yueshan_bridge",
+      "from": [12.6, 3.2, 3.7],
+      "to": [13.5, 4.0, 12.3],
+      "faces": {
+        "up":    {"uv": [13, 10, 14, 16], "texture": "#0"},
+        "north": {"uv": [13, 10, 14, 11], "texture": "#0"},
+        "south": {"uv": [13, 10, 14, 11], "texture": "#0"},
+        "east":  {"uv": [13, 10, 16, 11], "texture": "#0"},
+        "west":  {"uv": [13, 10, 16, 11], "texture": "#0"}
+      }
+    },
+    {
+      "name": "silk_strings_plane",
+      "from": [0.0, 3.35, 4.4],
+      "to": [12.6, 3.45, 11.6],
+      "faces": {
+        "up": {"uv": [0, 10, 12.5, 16], "texture": "#0"}
+      }
+    },
+    {
+      "name": "foot_front",
+      "from": [10.0, 0.0, 4.6],
+      "to": [11.4, 1.0, 6.0],
+      "faces": {
+        "north": {"uv": [14, 12, 16, 14], "texture": "#0"},
+        "south": {"uv": [14, 12, 16, 14], "texture": "#0"},
+        "west":  {"uv": [14, 12, 16, 14], "texture": "#0"},
+        "east":  {"uv": [14, 12, 16, 14], "texture": "#0"},
+        "down":  {"uv": [14, 12, 16, 14], "texture": "#0"}
+      }
+    },
+    {
+      "name": "foot_back",
+      "from": [10.0, 0.0, 10.0],
+      "to": [11.4, 1.0, 11.4],
+      "faces": {
+        "north": {"uv": [14, 12, 16, 14], "texture": "#0"},
+        "south": {"uv": [14, 12, 16, 14], "texture": "#0"},
+        "west":  {"uv": [14, 12, 16, 14], "texture": "#0"},
+        "east":  {"uv": [14, 12, 16, 14], "texture": "#0"},
+        "down":  {"uv": [14, 12, 16, 14], "texture": "#0"}
+      }
+    },
+    {
+      "name": "qin_tassel",
+      "from": [14.8, 0.2, 7.4],
+      "to": [15.6, 2.4, 8.6],
+      "faces": {
+        "north": {"uv": [14, 14, 16, 16], "texture": "#0"},
+        "south": {"uv": [14, 14, 16, 16], "texture": "#0"},
+        "east":  {"uv": [14, 14, 16, 16], "texture": "#0"},
+        "west":  {"uv": [14, 14, 16, 16], "texture": "#0"}
+      }
+    }
+  ]
+}

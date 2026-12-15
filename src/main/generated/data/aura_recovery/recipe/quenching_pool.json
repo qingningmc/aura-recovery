@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:stone_bricks",
+    "G": "minecraft:gold_ingot",
+    "W": "minecraft:water_bucket"
+  },
+  "pattern": [
+    "BWB",
+    "BGB",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:quenching_pool"
+  }
+}

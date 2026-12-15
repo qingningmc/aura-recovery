@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "aura_recovery:block/gold_glazed_tile_slab"
+    },
+    "type=double": {
+      "model": "aura_recovery:block/gold_glazed_tiles"
+    },
+    "type=top": {
+      "model": "aura_recovery:block/gold_glazed_tile_slab_top"
+    }
+  }
+}

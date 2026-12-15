@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_post",
+  "textures": {
+    "wall": "aura_recovery:block/withered_vein_stone_bricks"
+  }
+}

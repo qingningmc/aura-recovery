@@ -1,0 +1,104 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+repositories {
+	// Add repositories to retrieve artifacts from in here.
+	// You should only use this when depending on other mods because
+	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
+	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
+	// for more information about repositories.
+	maven {
+			name = 'TerraformersMC'
+			url = 'https://maven.terraformersmc.com/'
+		}
+	maven { url = 'https://maven.minecraftforge.net/' }
+
+
+}
+
+fabricApi {
+	configureDataGeneration {
+		client = true
+	}
+}
+
+dependencies {
+	// To change the versions see the gradle.properties file
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Fabric API. This is technically optional, but you probably want it anyway.
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	modImplementation "com.terraformersmc.terraform-api:terraform-wood-api-v1:16.0.0"
+	include "com.terraformersmc.terraform-api:terraform-wood-api-v1:16.0.0"
+	modImplementation 'com.github.glitchfiend:TerraBlender-fabric:1.21.11-21.11.0.0'
+
+	// 本地测试辅助模组（mod/ 目录下的 Axiom / WorldEdit / Sodium 等），仅本地运行重映射加载，不打入发布包；
+	// 若运行 runDatagen 遇客户端模组冲突，可传 -PnoDevMods 临时关闭
+	if (!project.hasProperty("noDevMods") && file("mod").exists()) {
+		modLocalRuntime fileTree(dir: 'mod', include: ['*.jar'])
+	}
+
+}
+
+processResources {
+	inputs.property "version", project.version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": inputs.properties.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+tasks.withType(Copy).all {
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+// Jar 不是 Copy 的子类（它继承 AbstractArchiveTask），拿不到上面的策略；
+// 而 src/main/generated 与 src/main/resources 存在同名文件，sourcesJar 会因重复条目直接失败。
+tasks.withType(AbstractArchiveTask).configureEach {
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+java {
+	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
+	// if it is present.
+	// If you remove this line, sources will not be generated.
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+	inputs.property "projectName", project.name
+
+	from("LICENSE") {
+		rename { "${it}_${project.name}"}
+	}
+}
+
+// configure the maven publication
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+
+	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
+	repositories {
+		// Add repositories to publish to here.
+		// Notice: This block does NOT have the same function as the block in the top level.
+		// The repositories here will be used for publishing your artifact, not for
+		// retrieving dependencies.
+
+	}
+}

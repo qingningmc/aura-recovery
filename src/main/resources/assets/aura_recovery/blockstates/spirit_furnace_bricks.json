@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "formed=false,part=single": { "model": "aura_recovery:block/spirit_furnace_bricks" },
+    "formed=false,part=bottom": { "model": "aura_recovery:block/spirit_furnace_bricks" },
+    "formed=false,part=middle": { "model": "aura_recovery:block/spirit_furnace_bricks" },
+    "formed=false,part=top":    { "model": "aura_recovery:block/spirit_furnace_bricks" },
+    "formed=true,part=bottom":  { "model": "aura_recovery:block/spirit_furnace_formed_bottom" },
+    "formed=true,part=middle":  { "model": "aura_recovery:block/spirit_furnace_formed_middle" },
+    "formed=true,part=top":     { "model": "aura_recovery:block/spirit_furnace_formed_top" },
+    "formed=true,part=single":  { "model": "aura_recovery:block/spirit_furnace_formed_top" }
+  }
+}

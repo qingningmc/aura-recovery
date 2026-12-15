@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "aura_recovery:block/cangming_slate"
+      },
+      {
+        "model": "aura_recovery:block/cangming_slate",
+        "y": 90
+      },
+      {
+        "model": "aura_recovery:block/cangming_slate",
+        "y": 180
+      },
+      {
+        "model": "aura_recovery:block/cangming_slate",
+        "y": 270
+      }
+    ]
+  }
+}

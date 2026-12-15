@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "aura_recovery:block/withered_vein_stone_bricks"
+  }
+}

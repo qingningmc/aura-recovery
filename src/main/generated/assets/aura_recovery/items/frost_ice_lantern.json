@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "aura_recovery:block/frost_ice_lantern"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "aura_recovery:block/spirit_willow_log",
+    "side": "aura_recovery:block/spirit_willow_log"
+  }
+}

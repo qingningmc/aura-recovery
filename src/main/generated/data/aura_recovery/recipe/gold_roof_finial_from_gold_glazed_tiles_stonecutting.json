@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "aura_recovery:gold_glazed_tiles",
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:gold_roof_finial"
+  }
+}

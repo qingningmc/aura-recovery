@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "P": "aura_recovery:peach_planks",
+    "S": "aura_recovery:spirit_stone"
+  },
+  "pattern": [
+    " S ",
+    "PGP",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:spirit_wine_gourd"
+  }
+}

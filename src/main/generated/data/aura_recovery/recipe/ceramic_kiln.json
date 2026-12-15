@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": "minecraft:furnace",
+    "I": "minecraft:iron_ingot",
+    "K": "aura_recovery:kiln_brick"
+  },
+  "pattern": [
+    "KKK",
+    "KFK",
+    "KIK"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:ceramic_kiln"
+  }
+}

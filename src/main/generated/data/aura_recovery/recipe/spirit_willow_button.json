@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    "aura_recovery:spirit_willow_planks"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:spirit_willow_button"
+  }
+}

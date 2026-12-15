@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "aura_recovery:block/cracked_drought_soil"
+      },
+      {
+        "model": "aura_recovery:block/cracked_drought_soil",
+        "y": 90
+      },
+      {
+        "model": "aura_recovery:block/cracked_drought_soil",
+        "y": 180
+      },
+      {
+        "model": "aura_recovery:block/cracked_drought_soil",
+        "y": 270
+      }
+    ]
+  }
+}

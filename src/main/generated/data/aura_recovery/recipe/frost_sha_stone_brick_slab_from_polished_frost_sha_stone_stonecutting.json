@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "aura_recovery:polished_frost_sha_stone",
+  "result": {
+    "count": 2,
+    "id": "aura_recovery:frost_sha_stone_brick_slab"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "required": true,
+  "package": "com.qingning.aura_recovery.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PlayerAttributesMixin",
+    "PowderSnowBlockMixin",
+    "PlayerInstinctMixin",
+    "FoodComponentMixin",
+    "LivingEntityShieldMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "client": [
+    "client.MinecraftClientGlowMixin",
+    "client.EntityGlowColorMixin",
+    "client.CameraFreecamMixin",
+    "client.CameraAccessor",
+    "client.PlayerFreecamMixin",
+    "client.InputAccessor",
+    "client.MinecraftClientActionMixin",
+    "client.HeldItemRendererMixin",
+    "client.PlayerEntityModelPoseMixin",
+    "client.PlayerModelJointedMixin",
+    "client.PlayerRendererFirstPersonArmMixin"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "aura_recovery:antique_screen",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "col": "1",
+            "row": "0"
+          }
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "aura_recovery:antique_screen"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

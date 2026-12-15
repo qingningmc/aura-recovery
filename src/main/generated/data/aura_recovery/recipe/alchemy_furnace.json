@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:blast_furnace",
+    "C": "minecraft:copper_block",
+    "F": "aura_recovery:spirit_stone",
+    "G": "minecraft:gold_block"
+  },
+  "pattern": [
+    "CGC",
+    "CFC",
+    "CBC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:alchemy_furnace"
+  }
+}

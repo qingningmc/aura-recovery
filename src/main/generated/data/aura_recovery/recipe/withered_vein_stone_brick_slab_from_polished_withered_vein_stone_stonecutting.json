@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "aura_recovery:polished_withered_vein_stone",
+  "result": {
+    "count": 2,
+    "id": "aura_recovery:withered_vein_stone_brick_slab"
+  }
+}

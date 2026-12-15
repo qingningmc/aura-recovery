@@ -1,0 +1,92 @@
+{
+  "textures": {
+    "particle": "aura_recovery:block/ancient_sword_stele",
+    "stele": "aura_recovery:block/ancient_sword_stele"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [1, 0, 3],
+      "to": [15, 3, 13],
+      "faces": {
+        "north": {"uv": [0, 12, 14, 15], "texture": "#stele"},
+        "south": {"uv": [0, 12, 14, 15], "texture": "#stele"},
+        "west": {"uv": [0, 12, 10, 15], "texture": "#stele"},
+        "east": {"uv": [0, 12, 10, 15], "texture": "#stele"},
+        "up": {"uv": [0, 12, 14, 16], "texture": "#stele"},
+        "down": {"uv": [0, 12, 14, 16], "texture": "#stele"}
+      }
+    },
+    {
+      "name": "tablet",
+      "from": [2.5, 3, 5.5],
+      "to": [13.5, 16, 10.5],
+      "faces": {
+        "north": {"uv": [2, 0, 14, 12], "texture": "#stele"},
+        "south": {"uv": [2, 0, 14, 12], "texture": "#stele"},
+        "west": {"uv": [0, 0, 2, 12], "texture": "#stele"},
+        "east": {"uv": [14, 0, 16, 12], "texture": "#stele"},
+        "up": {"uv": [2, 0, 14, 2], "texture": "#stele"},
+        "down": {"uv": [2, 10, 14, 12], "texture": "#stele"}
+      }
+    },
+    {
+      "name": "embedded_sword_blade",
+      "from": [7.2, 14, 7.5],
+      "to": [8.8, 21, 8.5],
+      "rotation": {"origin": [8, 16, 8], "axis": "z", "angle": -22.5},
+      "faces": {
+        "north": {"uv": [14, 0, 16, 8], "texture": "#stele"},
+        "south": {"uv": [14, 0, 16, 8], "texture": "#stele"},
+        "west": {"uv": [14, 0, 15, 8], "texture": "#stele"},
+        "east": {"uv": [15, 0, 16, 8], "texture": "#stele"},
+        "up": {"uv": [14, 0, 16, 1], "texture": "#stele"},
+        "down": {"uv": [14, 7, 16, 8], "texture": "#stele"}
+      }
+    },
+    {
+      "name": "embedded_sword_guard",
+      "from": [5.5, 20.5, 7.2],
+      "to": [10.5, 21.7, 8.8],
+      "rotation": {"origin": [8, 16, 8], "axis": "z", "angle": -22.5},
+      "faces": {
+        "north": {"uv": [0, 12, 6, 14], "texture": "#stele"},
+        "south": {"uv": [0, 12, 6, 14], "texture": "#stele"},
+        "west": {"uv": [0, 12, 2, 14], "texture": "#stele"},
+        "east": {"uv": [0, 12, 2, 14], "texture": "#stele"},
+        "up": {"uv": [0, 12, 6, 14], "texture": "#stele"},
+        "down": {"uv": [0, 12, 6, 14], "texture": "#stele"}
+      }
+    },
+    {
+      "name": "embedded_sword_hilt",
+      "from": [7.4, 21.7, 7.4],
+      "to": [8.6, 24.5, 8.6],
+      "rotation": {"origin": [8, 16, 8], "axis": "z", "angle": -22.5},
+      "faces": {
+        "north": {"uv": [0, 13, 2, 16], "texture": "#stele"},
+        "south": {"uv": [0, 13, 2, 16], "texture": "#stele"},
+        "west": {"uv": [0, 13, 2, 16], "texture": "#stele"},
+        "east": {"uv": [0, 13, 2, 16], "texture": "#stele"},
+        "up": {"uv": [0, 13, 2, 15], "texture": "#stele"},
+        "down": {"uv": [0, 13, 2, 15], "texture": "#stele"}
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [20, 145, 0],
+      "translation": [0, -2, 0],
+      "scale": [0.6, 0.6, 0.6]
+    },
+    "ground": {
+      "translation": [0, 2, 0],
+      "scale": [0.4, 0.4, 0.4]
+    },
+    "thirdperson_righthand": {
+      "rotation": [60, 45, 0],
+      "translation": [0, 2, 0],
+      "scale": [0.35, 0.35, 0.35]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 482917365,
+    "separation": 14,
+    "spacing": 32
+  },
+  "structures": [
+    {
+      "structure": "aura_recovery:ancient_cultivator_ruin",
+      "weight": 1
+    }
+  ]
+}

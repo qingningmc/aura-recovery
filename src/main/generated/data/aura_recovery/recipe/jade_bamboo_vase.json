@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "aura_recovery:jade_bamboo",
+    "I": "aura_recovery:ink_bamboo_sap"
+  },
+  "pattern": [
+    "B B",
+    "BIB",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:jade_bamboo_vase"
+  }
+}

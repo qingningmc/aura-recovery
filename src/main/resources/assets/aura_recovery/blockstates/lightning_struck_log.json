@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "aura_recovery:block/lightning_struck_log"
+    },
+    "axis=z": {
+      "model": "aura_recovery:block/lightning_struck_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "aura_recovery:block/lightning_struck_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

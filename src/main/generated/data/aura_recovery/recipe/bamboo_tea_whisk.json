@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "aura_recovery:jade_bamboo",
+    "I": "aura_recovery:ink_bamboo_sap",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    " B ",
+    "BSB",
+    " I "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:bamboo_tea_whisk"
+  }
+}

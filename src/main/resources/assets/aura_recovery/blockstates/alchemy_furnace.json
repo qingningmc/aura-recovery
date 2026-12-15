@@ -1,0 +1,40 @@
+{
+  "multipart": [
+    {
+      "when": { "facing": "north", "px": "1", "py": "1", "pz": "1", "open": "false" },
+      "apply": { "model": "aura_recovery:block/alchemy_furnace" }
+    },
+    {
+      "when": { "facing": "east", "px": "1", "py": "1", "pz": "1", "open": "false" },
+      "apply": { "model": "aura_recovery:block/alchemy_furnace", "y": 90 }
+    },
+    {
+      "when": { "facing": "south", "px": "1", "py": "1", "pz": "1", "open": "false" },
+      "apply": { "model": "aura_recovery:block/alchemy_furnace", "y": 180 }
+    },
+    {
+      "when": { "facing": "west", "px": "1", "py": "1", "pz": "1", "open": "false" },
+      "apply": { "model": "aura_recovery:block/alchemy_furnace", "y": 270 }
+    },
+    {
+      "when": { "facing": "north", "px": "1", "py": "1", "pz": "1", "open": "true" },
+      "apply": { "model": "aura_recovery:block/alchemy_furnace_open" }
+    },
+    {
+      "when": { "facing": "east", "px": "1", "py": "1", "pz": "1", "open": "true" },
+      "apply": { "model": "aura_recovery:block/alchemy_furnace_open", "y": 90 }
+    },
+    {
+      "when": { "facing": "south", "px": "1", "py": "1", "pz": "1", "open": "true" },
+      "apply": { "model": "aura_recovery:block/alchemy_furnace_open", "y": 180 }
+    },
+    {
+      "when": { "facing": "west", "px": "1", "py": "1", "pz": "1", "open": "true" },
+      "apply": { "model": "aura_recovery:block/alchemy_furnace_open", "y": 270 }
+    },
+    {
+      "when": { "OR": [ { "px": "0" }, { "px": "2" }, { "py": "0" }, { "py": "2" }, { "pz": "0" }, { "pz": "2" } ] },
+      "apply": { "model": "aura_recovery:block/alchemy_furnace_part" }
+    }
+  ]
+}

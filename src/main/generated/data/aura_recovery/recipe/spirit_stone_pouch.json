@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "L": "minecraft:leather",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    " S ",
+    "LGL",
+    " L "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aura_recovery:spirit_stone_pouch"
+  }
+}

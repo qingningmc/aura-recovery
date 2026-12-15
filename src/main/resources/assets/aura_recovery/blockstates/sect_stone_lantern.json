@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "aura_recovery:block/sect_stone_lantern"
+    },
+    "hanging=true": {
+      "model": "aura_recovery:block/sect_stone_lantern_hanging"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:honey_bottle",
+    "minecraft:dandelion",
+    "minecraft:poppy"
+  ],
+  "result": {
+    "count": 2,
+    "id": "aura_recovery:hundred_flower_honey"
+  }
+}
